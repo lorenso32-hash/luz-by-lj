@@ -15,7 +15,9 @@ def cld(public_id, transform):
 def build(title, page_title, hero_id, grid_ids, download_all_url, out_path, subdir=True,
           closer_id=None, second_hero_id=None, third_hero_id=None, scroll_card_bg_id=None,
           sections=None, landscape_ids=None, square_ids=None, manual_swaps=None,
-          flat_order=False):
+          flat_order=False, download_parts=None,
+          drive_link=None, hover_dim=True, mini_galleries=False, dims=None,
+          message=None, book_now_url=None):
     """
     sections: optional list of {"label": str, "ids": [public_id, ...]} rendered after the
     main grid, each with its own header. The scroll-card lands in the last group overall
@@ -31,6 +33,26 @@ def build(title, page_title, hero_id, grid_ids, download_all_url, out_path, subd
     flat_order: if True, grid_ids is rendered exactly as given (no portrait/landscape
     regrouping) in one continuous grid — use when the caller needs landscape and
     portrait photos interleaved in a specific custom sequence.
+    A section may give "groups": [[ids], [ids], ...] instead of "ids" — each group (e.g.
+    one person) renders as its own portraits-then-landscapes block under the section's
+    header, so one person's photos stay together instead of being split by orientation.
+    download_parts: optional list of {"url": signed_zip_url, "ids": [...]} — renders one
+    "Download All — Part N of M" button per part (Cloudinary caps a zip at ~100MB), each
+    sharing only its own subset on iOS. When given, download_all_url is ignored.
+    drive_link: optional Google Drive folder URL — adds a teal "Download Full Res" button
+    under Download All and points the top download note at it.
+    hover_dim: if False, desktop hover still reveals the photo number + Download button
+    but without the dark gradient over the photo (mobile overlay is unchanged).
+    mini_galleries: if True, each section group renders as its own mini gallery — a header
+    (name, photo count, per-group Download All, View all toggle), then on desktop a 4-photo
+    preview row that expands into a full masonry grid, and on mobile a sideways swipe
+    carousel. Groups may be dicts: {"name": str, "ids": [...], "downloads": [{"url", "ids",
+    "label"}]} (downloads split per Cloudinary's ~100MB zip cap). Group order is kept as
+    given (no portrait/landscape regrouping). No scroll card in this mode.
+    dims: {public_id: (width, height)} — used for each photo's natural aspect ratio.
+    message: optional note under the page title; blank lines split paragraphs, and any
+    email address becomes a mailto link.
+    book_now_url: optional — adds a teal "Book Now" button right under the message.
     """
     template = Path("Raul.html").read_text()
     prefix = "../" if subdir else ""
@@ -50,7 +72,14 @@ def build(title, page_title, hero_id, grid_ids, download_all_url, out_path, subd
     if not flat_order:
         grid_ids, _grid_split = by_orientation(grid_ids)
     for s in sections:
-        s["ids"], s["_split"] = by_orientation(s["ids"])
+        if "groups" in s and mini_galleries:
+            s["_mg"] = [g if isinstance(g, dict) else {"ids": list(g)} for g in s["groups"]]
+            s["ids"] = [pid for g in s["_mg"] for pid in g["ids"]]
+        elif "groups" in s:
+            s["_groups"] = [by_orientation(list(g)) for g in s["groups"]]
+            s["ids"] = [pid for g, _ in s["_groups"] for pid in g]
+        else:
+            s["ids"], s["_split"] = by_orientation(s["ids"])
 
     base_offset = 1 + (1 if second_hero_id else 0) + (1 if third_hero_id else 0)
 
@@ -169,6 +198,35 @@ def build(title, page_title, hero_id, grid_ids, download_all_url, out_path, subd
         f'<h1 class="page-title">{page_title}</h1>'
     )
 
+    # --- personal message under the title ---
+    if message:
+        import html as _html
+        def _para(t):
+            t = _html.escape(t.strip()).replace("\n", "<br>")
+            return re.sub(r"([\w.+-]+@[\w-]+(?:\.[\w-]+)+)",
+                          r'<a href="mailto:\1" style="color: var(--teal); text-decoration: none;">\1</a>', t)
+        paras = [_para(x) for x in message.split("\n\n") if x.strip()]
+        gap = ' style="margin-top: 14px;"'
+        msg_html = "\n    ".join(
+            f'<p class="page-subtitle"{gap if k else ""}>{t}</p>' for k, t in enumerate(paras))
+        if book_now_url:
+            msg_html += ('\n    <div style="margin-top: 26px;">'
+                         f'<a href="{book_now_url}" target="_blank" rel="noopener" class="neon-cta-btn book-now-glow">'
+                         'Book Now &rarr;</a></div>')
+            template = template.replace(
+                "    .btn-download svg { width: 16px; height: 16px; fill: currentColor; }",
+                "    .btn-download svg { width: 16px; height: 16px; fill: currentColor; }\n"
+                "    .book-now-glow { animation: book-now-pulse 2.6s ease-in-out infinite; }\n"
+                "    @keyframes book-now-pulse {\n"
+                "      0%, 100% { box-shadow: 0 0 4px 0 rgba(0,180,204,0.15); text-shadow: 0 0 2px rgba(0,180,204,0.2); }\n"
+                "      50% { box-shadow: 0 0 22px 5px rgba(0,180,204,0.55), inset 0 0 12px rgba(0,180,204,0.25);\n"
+                "            text-shadow: 0 0 10px rgba(0,180,204,0.9); }\n"
+                "    }\n"
+                "    @media (prefers-reduced-motion: reduce) { .book-now-glow { animation: none; } }", 1)
+        template = template.replace(
+            '<div class="rule-accent"></div>\n  </div>',
+            '<div class="rule-accent"></div>\n    ' + msg_html + '\n  </div>', 1)
+
     # --- hero + grids ---
     dl_icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>'
 
@@ -276,6 +334,41 @@ def build(title, page_title, hero_id, grid_ids, download_all_url, out_path, subd
         rows += render_grid(landscapes, start_num + len(portraits), add_scroll_card=add_scroll_card, cols=1)
         return rows
 
+    dims = dims or {}
+    def render_mg(g, start_num):
+        n = len(g["ids"])
+        items = []
+        for j, pid in enumerate(g["ids"]):
+            num = start_num + j
+            w, h = dims.get(pid, (2, 3))
+            more = (f'<div class="mg-more" onclick="mgToggle(event, this)">+{n - 4} more</div>'
+                    if j == 3 and n > 4 else '')
+            land = " is-land" if w > h else ""
+            items.append(f'''<div class="mg-item{land}" style="--ar: {w} / {h}" data-index="{num}" onclick="openLightbox({num})">
+            <img data-mg-src="{cld(pid, "w_600,f_auto,q_auto")}" alt="{page_title} — {num + 1}">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo {num + 1} of {total}</div>
+              {dl_btn(pid)}
+            </div>{more}
+          </div>''')
+        dls = g.get("downloads", [])
+        dl_html = "".join(
+            f'<a class="btn-mg-dl" href="{d["url"]}" target="_blank" rel="noopener" data-ids="{",".join(d["ids"])}">'
+            f'{dl_icon} {d.get("label", "Download All")}</a>' for d in dls)
+        toggle = (f'<button class="mg-toggle" type="button" onclick="mgToggle(event, this)" data-n="{n}">View all {n}</button>'
+                  if n > 4 else '')
+        name = g.get("name", "")
+        return f'''<div class="mg">
+        <div class="mg-head">
+          {f'<span class="mg-title">{name}</span>' if name else ''}
+          <span class="mg-count">{n} photo{"s" if n != 1 else ""}</span>
+          <div class="mg-actions">{dl_html}{toggle}</div>
+        </div>
+        <div class="mg-strip">
+          {"".join(items)}
+        </div>
+      </div>'''
+
     if flat_order:
         grids_html = render_flat(grid_ids, base_offset, add_scroll_card=not sections)
     else:
@@ -288,7 +381,21 @@ def build(title, page_title, hero_id, grid_ids, download_all_url, out_path, subd
         header = f'''<div style="text-align:center; margin: 56px 0 24px;">
         <p class="eyebrow" style="margin-bottom:0;">{section["label"]}</p>
       </div>'''
-        rows = render_group(section["ids"], running_start, add_scroll_card=is_final_section, split_at=section["_split"])
+        if "_mg" in section:
+            rows, g_start = [], running_start
+            for g in section["_mg"]:
+                rows.append(render_mg(g, g_start))
+                g_start += len(g["ids"])
+        elif "_groups" in section:
+            rows, g_start = [], running_start
+            for gi, (g_ids, g_split) in enumerate(section["_groups"]):
+                last = is_final_section and gi == len(section["_groups"]) - 1
+                rows += render_group(g_ids, g_start, add_scroll_card=last, split_at=g_split)
+                g_start += len(g_ids)
+        else:
+            rows = render_group(section["ids"], running_start, add_scroll_card=is_final_section, split_at=section["_split"])
+        if not section.get("label"):
+            header = '<div style="height: 32px;"></div>'
         sections_html += '\n\n      ' + header + '\n\n      ' + '\n\n      '.join(rows)
         running_start += len(section["ids"])
 
@@ -314,8 +421,59 @@ def build(title, page_title, hero_id, grid_ids, download_all_url, out_path, subd
         flags=re.DOTALL
     )
 
-    # --- download-all button ---
-    template = re.sub(
+    # --- download-all button(s) ---
+    if download_parts:
+        n_parts = len(download_parts)
+        btns = "\n".join(
+            f'''    <a href="{part["url"]}" target="_blank" rel="noopener" class="btn-download" data-part="{k+1}" data-ids="{",".join(part["ids"])}">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 16l-5-5h3V4h4v7h3l-5 5zm-7 2h14v2H5v-2z"/></svg>
+      Download All &mdash; Part {k+1} of {n_parts}
+    </a>''' for k, part in enumerate(download_parts))
+        parts_block = (f'''<div class="download-wrap" id="download-all">
+    <p class="download-wrap-note">Gallery is split into {n_parts} parts to keep each download working reliably.</p>
+{btns}
+  </div>
+
+  <footer>''')
+        template = re.sub(r'<div class="download-wrap" id="download-all">.*?</div>\n\n  <footer>',
+                          lambda m: parts_block, template, flags=re.DOTALL)
+        template = template.replace(
+            "    .btn-download svg { width: 16px; height: 16px; fill: currentColor; }",
+            "    .btn-download svg { width: 16px; height: 16px; fill: currentColor; }\n"
+            "    .download-wrap { flex-direction: column; gap: 14px; }\n"
+            "    .download-wrap-note { text-align: center; font-size: 0.8rem; font-style: italic; color: rgba(255,255,255,0.5); margin: -4px 0 6px; }")
+        old_js = re.search(r"      // Download All — share all photos at once on iOS\n.*?\n      \}\n    \}\)\(\);", template, flags=re.DOTALL)
+        assert old_js, "Download All JS block not found in template"
+        new_js = '''      // Download All — each part shares just its own photo subset on iOS
+      document.querySelectorAll('#download-all .btn-download').forEach(function(dlAllBtn) {
+        const partIds = (dlAllBtn.dataset.ids || '').split(',').filter(Boolean);
+        dlAllBtn.dataset.zipHref = dlAllBtn.getAttribute('href');
+        dlAllBtn.removeAttribute('href');
+        dlAllBtn.removeAttribute('target');
+        dlAllBtn.style.cursor = 'pointer';
+        dlAllBtn.addEventListener('click', async function(e) {
+          e.preventDefault();
+          const original = dlAllBtn.innerHTML;
+          dlAllBtn.textContent = 'Loading...';
+          try {
+            let done = 0;
+            const files = await Promise.all(partIds.map(async (id) => {
+              const resp = await fetch(`https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/${id}`);
+              const blob = await resp.blob();
+              dlAllBtn.textContent = `Loading... (${++done}/${partIds.length})`;
+              return new File([blob], id + '.jpg', { type: blob.type });
+            }));
+            await navigator.share({ files });
+          } catch(e) {
+            if (e.name !== 'AbortError') window.location.href = dlAllBtn.dataset.zipHref;
+          }
+          dlAllBtn.innerHTML = original;
+        });
+      });
+    })();'''
+        template = template[:old_js.start()] + new_js + template[old_js.end():]
+    else:
+      template = re.sub(
         r'<div class="download-wrap" id="download-all">.*?</div>\n\n  <footer>',
         f'''<div class="download-wrap" id="download-all">
     <a href="{download_all_url}" target="_blank" rel="noopener" class="btn-download">
@@ -328,6 +486,137 @@ def build(title, page_title, hero_id, grid_ids, download_all_url, out_path, subd
         template,
         flags=re.DOTALL
     )
+
+    # --- no hover dim: transparent overlay on desktop, text kept readable with a shadow ---
+    if not hover_dim:
+        template = template.replace(
+            "    .hero-photo-wrap:hover .photo-overlay,",
+            "    @media (min-width: 601px) {\n"
+            "      .photo-overlay, .hero-photo-wrap .photo-overlay { background: none; }\n"
+            "      .photo-num { text-shadow: 0 1px 4px rgba(0,0,0,0.9); }\n"
+            "    }\n"
+            "    .hero-photo-wrap:hover .photo-overlay,", 1)
+
+    # --- mini gallery styles + behavior ---
+    if mini_galleries:
+        mg_css = """
+    /* MINI GALLERIES — one per person/group */
+    .mg { margin: 0 0 40px; }
+    .mg-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 12px; }
+    .mg-title { font-family: var(--font-display); font-size: 24px; letter-spacing: 2px; color: var(--white); }
+    .mg-count { font-family: var(--font-body); font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; color: var(--white-60); }
+    .mg-actions { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-mg-dl, .mg-toggle {
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; cursor: pointer;
+      font-family: var(--font-body); font-size: 0.62rem; font-weight: 500; letter-spacing: 1.5px;
+      text-transform: uppercase; text-decoration: none; border: 1px solid; border-radius: 2px;
+      transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+    }
+    .btn-mg-dl { color: var(--white); background: var(--pink); border-color: var(--pink); }
+    .btn-mg-dl:hover { box-shadow: 0 0 16px 3px var(--pink-glow); }
+    .btn-mg-dl svg { width: 12px; height: 12px; }
+    .mg-toggle { color: var(--teal); border-color: var(--teal); background: transparent; }
+    .mg-toggle:hover { background: var(--teal); color: var(--navy); }
+    .mg-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .mg-item { position: relative; overflow: hidden; border-radius: 3px; cursor: pointer;
+      background: var(--navy-light); aspect-ratio: var(--ar); }
+    .mg-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s ease; }
+    .mg-item:hover img { transform: scale(1.03); }
+    .mg-item:hover .photo-overlay { opacity: 1; }
+    .mg:not(.open) .mg-item { aspect-ratio: 4 / 5; }
+    .mg:not(.open) .mg-item:nth-child(n+5) { display: none; }
+    .mg-more {
+      position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: center;
+      background: rgba(5,1,33,0.6); color: var(--white);
+      font-family: var(--font-display); font-size: 30px; letter-spacing: 3px;
+    }
+    .mg.open .mg-more { display: none; }
+    .mg:not(.open) .mg-item:has(.mg-more) .photo-overlay { display: none; }
+    .mg.open .mg-strip { display: block; column-count: 4; column-gap: 10px; }
+    .mg.open .mg-item { break-inside: avoid; margin-bottom: 10px; }
+    @media (max-width: 900px) { .mg.open .mg-strip { column-count: 3; } }
+    @media (max-width: 600px) {
+      .mg { margin-bottom: 32px; }
+      .mg-head { gap: 10px; }
+      .mg-actions { margin-left: 0; width: 100%; }
+      .mg-toggle, .mg-more { display: none !important; }
+      .mg .mg-strip, .mg.open .mg-strip {
+        display: flex; gap: 8px; overflow-x: auto; column-count: auto;
+        scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+        scrollbar-width: none; padding-bottom: 4px;
+      }
+      .mg-strip::-webkit-scrollbar { display: none; }
+      .mg .mg-item, .mg:not(.open) .mg-item, .mg:not(.open) .mg-item:nth-child(n+5) {
+        display: block; flex: 0 0 auto; height: 300px; max-width: 85vw; aspect-ratio: var(--ar);
+        margin: 0; scroll-snap-align: start;
+      }
+    }
+"""
+        template = template.replace("    .carousel-swipe-hint { display: none; }",
+                                    "    .carousel-swipe-hint { display: none; }\n" + mg_css, 1)
+        mg_js = '''
+    // Mini galleries: load a group's thumbnails when it nears the viewport (and all of
+    // them on expand) — swipe-carousel items are clipped by their scroller, so the
+    // page-level lazy observer can't see them
+    function mgLoad(mg, all) {
+      mg.querySelectorAll('img[data-mg-src]').forEach(img => {
+        if (all || img.closest('.mg-item').offsetParent !== null) {
+          img.src = img.dataset.mgSrc; img.removeAttribute('data-mg-src');
+        }
+      });
+    }
+    const mgObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) { mgLoad(entry.target, window.innerWidth <= 600); }
+      });
+    }, { rootMargin: '800px 0px' });
+    document.querySelectorAll('.mg').forEach(mg => mgObserver.observe(mg));
+    function mgToggle(e, el) {
+      e.stopPropagation();
+      const mg = el.closest('.mg');
+      const open = mg.classList.toggle('open');
+      const t = mg.querySelector('.mg-toggle');
+      if (t) t.textContent = open ? 'Show less' : 'View all ' + t.dataset.n;
+      if (open) mgLoad(mg, true);
+      else mg.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+'''
+        idx = template.rindex('</script>')
+        template = template[:idx] + mg_js + '  ' + template[idx:]
+        # per-group Download All buttons share the same iOS share-sheet path as the parts
+        template = template.replace("document.querySelectorAll('#download-all .btn-download')",
+                                    "document.querySelectorAll('#download-all .btn-download, .btn-mg-dl')")
+
+    # --- Google Drive full-res button ---
+    if drive_link:
+        template = template.replace(
+            "    .btn-download svg { width: 16px; height: 16px; fill: currentColor; }",
+            "    .btn-download svg { width: 16px; height: 16px; fill: currentColor; }\n"
+            "    .btn-download-fullres {\n"
+            "      display: inline-flex; align-items: center; gap: 10px; padding: 15px 40px;\n"
+            "      font-family: var(--font-display); font-size: 17px; letter-spacing: 3px;\n"
+            "      text-decoration: none; border-radius: 2px; white-space: nowrap;\n"
+            "      color: var(--teal); border: 1px solid var(--teal); transition: all 0.25s ease;\n"
+            "    }\n"
+            "    .btn-download-fullres:hover { background: var(--teal); color: var(--navy);\n"
+            "      box-shadow: 0 0 20px 4px var(--teal-glow), 0 0 40px 8px rgba(0,180,204,0.12); }\n"
+            "    .btn-download-fullres svg { width: 16px; height: 16px; fill: currentColor; }\n"
+            "    .fullres-note { display: block; text-align: center; margin-top: 10px;\n"
+            "      font-size: 0.75rem; color: var(--white-60); letter-spacing: 1px; }", 1)
+        drive_block = f'''  <div class="download-wrap" style="flex-direction: column; align-items: center; gap: 12px; padding-top: 0; padding-bottom: 80px;">
+    <a href="{drive_link}" target="_blank" rel="noopener" class="btn-download-fullres">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 16l-5-5h3V4h4v7h3l-5 5zm-7 2h14v2H5v-2z"/></svg>
+      Download Full Res
+    </a>
+    <p class="fullres-note">Full resolution files via Google Drive</p>
+  </div>
+
+  <footer>'''
+        i = template.index('<div class="download-wrap" id="download-all">')
+        j = template.index("  <footer>", i)
+        template = template[:j] + drive_block + template[j + len("  <footer>"):]
+        template = template.replace("Full resolution files available upon request.)",
+                                    "Full resolution files at the bottom via Google Drive.)")
 
     # --- Download All: fall back to the zip link if the native share actually fails ---
     # --- (not just when the user cancels the share sheet, which should stay silent) ---

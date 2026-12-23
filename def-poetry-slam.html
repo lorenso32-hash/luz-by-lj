@@ -1,0 +1,1839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Def Poetry Slam | Luz by LJ</title>
+
+  <link rel="icon" type="image/png" href="Luz By LJ Logo 2.png">
+
+  <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:       #050121;
+      --navy-mid:   #080230;
+      --navy-light: #0d0535;
+      --pink:       #E21056;
+      --pink-glow:  rgba(226, 16, 86, 0.35);
+      --teal:       #00B4CC;
+      --teal-glow:  rgba(0, 180, 204, 0.35);
+      --white:      #FFFFFF;
+      --white-80:   rgba(255,255,255,0.80);
+      --white-60:   rgba(255,255,255,0.60);
+      --white-20:   rgba(255,255,255,0.20);
+      --white-10:   rgba(255,255,255,0.10);
+      --white-06:   rgba(255,255,255,0.06);
+
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-serif:   'Playfair Display', serif;
+      --font-body:    'Inter', sans-serif;
+
+      --max-w:  1100px;
+      --pad-x:  40px;
+      --nav-h:  68px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--navy);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-weight: 300;
+      line-height: 1.75;
+      overflow-x: hidden;
+      animation: pagefade 0.45s ease;
+    }
+    @keyframes pagefade { from { opacity:0; } to { opacity:1; } }
+
+    .milky-way {
+      position: fixed;
+      top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      pointer-events: none;
+      z-index: 0;
+      background: linear-gradient(
+        108deg,
+        transparent 0%, transparent 28%,
+        rgba(160,130,255,0.018) 35%,
+        rgba(200,175,255,0.045) 43%,
+        rgba(220,200,255,0.055) 50%,
+        rgba(200,175,255,0.045) 57%,
+        rgba(160,130,255,0.018) 64%,
+        transparent 71%, transparent 100%
+      );
+    }
+    .star {
+      position: fixed; border-radius: 50%; background: white;
+      pointer-events: none; z-index: 0;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.05; } 50% { opacity: 0.75; }
+    }
+    @keyframes twinkle-glow {
+      0%, 100% { opacity: 0.08; box-shadow: none; }
+      50% { opacity: 0.95; box-shadow: 0 0 5px 2px rgba(200,185,255,0.45); }
+    }
+
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 var(--pad-x); }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      height: var(--nav-h);
+      background: rgba(5,1,33,0.85);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+      border-bottom: 1px solid var(--white-10);
+    }
+    .nav-inner {
+      max-width: var(--max-w); margin: 0 auto; padding: 0 var(--pad-x);
+      height: 100%; display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo img { height: 36px; display: block; }
+    .nav-main-btn {
+      font-family: var(--font-display);
+      font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+      text-decoration: none; color: var(--white-60);
+      border: 1px solid var(--white-20); padding: 7px 16px; border-radius: 2px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .nav-main-btn:hover { color: var(--teal); border-color: var(--teal); }
+
+    /* HEADER */
+    .page-header {
+      padding: 140px 0 50px;
+      text-align: center;
+      position: relative; z-index: 1;
+    }
+    .eyebrow {
+      font-family: var(--font-display);
+      font-size: 26px; letter-spacing: 6px;
+      color: var(--teal); text-transform: uppercase;
+      margin-bottom: 12px;
+      animation: eyebrow-shimmer 3s ease-in-out infinite;
+    }
+    @keyframes eyebrow-shimmer {
+      0%, 100% { text-shadow: 0 0 4px rgba(0,180,204,0.3), 0 0 8px rgba(0,180,204,0.1); opacity: 0.7; }
+      50% { text-shadow: 0 0 16px rgba(0,180,204,1), 0 0 36px rgba(0,180,204,0.7), 0 0 64px rgba(0,180,204,0.3); opacity: 1; }
+    }
+    .page-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 700; line-height: 1.1; margin-bottom: 16px;
+      text-shadow: 0 0 12px rgba(255,255,255,0.25);
+    }
+    .rule-accent {
+      width: 56px; height: 2px;
+      background: linear-gradient(90deg, var(--pink), var(--teal));
+      margin: 0 auto 28px;
+    }
+    .page-subtitle {
+      font-size: 1.15rem;
+      color: var(--white-80);
+      letter-spacing: 0.5px;
+      max-width: 540px;
+      margin: 0 auto;
+      animation: subtitle-glow 3s ease-in-out infinite;
+    }
+    @keyframes subtitle-glow {
+      0%, 100% { text-shadow: 0 0 6px rgba(226,16,86,0.3), 0 0 12px rgba(226,16,86,0.1); }
+      50% { text-shadow: 0 0 14px rgba(226,16,86,0.8), 0 0 30px rgba(226,16,86,0.4), 0 0 50px rgba(226,16,86,0.15); }
+    }
+
+    /* DOWNLOAD BUTTON */
+    .download-wrap {
+      display: flex; justify-content: center;
+      position: relative; z-index: 1;
+      padding: 0 0 60px;
+    }
+    .btn-download {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 17px 44px;
+      font-family: var(--font-display);
+      font-size: 17px; letter-spacing: 3px;
+      text-decoration: none; border-radius: 2px;
+      background: var(--pink); color: var(--white);
+      transition: all 0.25s ease;
+    }
+    .btn-download:hover {
+      background: #ff1a6a;
+      box-shadow: 0 0 24px 6px var(--pink-glow), 0 0 48px 12px rgba(226,16,86,0.15);
+      transform: translateY(-1px);
+    }
+    .btn-download svg { width: 16px; height: 16px; fill: currentColor; }
+    .btn-download-fullres {
+      display: inline-flex; align-items: center; gap: 10px; padding: 15px 40px;
+      font-family: var(--font-display); font-size: 17px; letter-spacing: 3px;
+      text-decoration: none; border-radius: 2px; white-space: nowrap;
+      color: var(--teal); border: 1px solid var(--teal); transition: all 0.25s ease;
+    }
+    .btn-download-fullres:hover { background: var(--teal); color: var(--navy);
+      box-shadow: 0 0 20px 4px var(--teal-glow), 0 0 40px 8px rgba(0,180,204,0.12); }
+    .btn-download-fullres svg { width: 16px; height: 16px; fill: currentColor; }
+    .fullres-note { display: block; text-align: center; margin-top: 10px;
+      font-size: 0.75rem; color: var(--white-60); letter-spacing: 1px; }
+    .download-wrap { flex-direction: column; gap: 14px; }
+    .download-wrap-note { text-align: center; font-size: 0.8rem; font-style: italic; color: rgba(255,255,255,0.5); margin: -4px 0 6px; }
+    .book-now-glow { animation: book-now-pulse 2.6s ease-in-out infinite; }
+    @keyframes book-now-pulse {
+      0%, 100% { box-shadow: 0 0 4px 0 rgba(0,180,204,0.15); text-shadow: 0 0 2px rgba(0,180,204,0.2); }
+      50% { box-shadow: 0 0 22px 5px rgba(0,180,204,0.55), inset 0 0 12px rgba(0,180,204,0.25);
+            text-shadow: 0 0 10px rgba(0,180,204,0.9); }
+    }
+    @media (prefers-reduced-motion: reduce) { .book-now-glow { animation: none; } }
+
+    /* PHOTOS */
+    .photos-section {
+      padding: 0 0 0;
+      position: relative; z-index: 1;
+    }
+
+    .download-note {
+      text-align: center;
+      font-size: 0.8rem;
+      font-style: italic;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 24px;
+    }
+
+    /* Hero landscape */
+    .hero-photo-wrap {
+      margin-bottom: 12px;
+      cursor: pointer;
+      border-radius: 3px; overflow: hidden;
+      background: var(--navy-light);
+      position: relative;
+      opacity: 0; transform: translateY(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease, box-shadow 0.3s ease;
+    }
+    .hero-photo-wrap.in-view { opacity: 1; transform: translateY(0); }
+    .hero-photo-wrap:hover {
+      box-shadow: 0 0 0 1px var(--pink-glow), 0 8px 32px rgba(226,16,86,0.15);
+    }
+    .hero-photo-wrap img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      aspect-ratio: 3 / 2;
+      transition: transform 0.4s ease;
+    }
+    .hero-photo-wrap:hover img { transform: scale(1.02); }
+
+    /* Portrait grids */
+    .portrait-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .portrait-grid:last-child { margin-bottom: 0; }
+
+    .portrait-item {
+      cursor: pointer;
+      border-radius: 3px; overflow: hidden;
+      background: var(--navy-light);
+      aspect-ratio: 2 / 3;
+      position: relative;
+      opacity: 0; transform: translateY(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease, box-shadow 0.3s ease;
+    }
+    .portrait-item.in-view { opacity: 1; transform: translateY(0); }
+    .portrait-item:hover {
+      box-shadow: 0 0 0 1px var(--pink-glow), 0 8px 32px rgba(226,16,86,0.15);
+      transform: translateY(-3px);
+    }
+    .portrait-item img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.4s ease;
+    }
+    .portrait-item:hover img { transform: scale(1.04); }
+
+    /* Scroll card */
+    .scroll-card {
+      border-radius: 3px; overflow: hidden;
+      position: relative;
+      background: url('https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Jam-2-2_r4iqvz') center/cover no-repeat;
+      border: 1px solid var(--white-10);
+      aspect-ratio: 2 / 3;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+      padding-bottom: 28px;
+      cursor: pointer;
+      opacity: 0; transform: translateY(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .scroll-card.in-view { opacity: 1; transform: translateY(0); }
+    .scroll-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: rgba(5,1,33,0.62);
+      z-index: 0;
+    }
+    .scroll-card-label, .scroll-card-arrow { position: relative; z-index: 1; }
+    .scroll-card-label {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 4vw, 2rem);
+      letter-spacing: 4px; text-transform: uppercase;
+      color: var(--white);
+      text-align: center;
+      padding: 0 16px;
+      animation: neon-flicker 4s ease-in-out infinite;
+    }
+    .scroll-card-arrow {
+      font-size: 2rem;
+      color: var(--pink);
+      text-shadow: 0 0 8px #E21056, 0 0 20px #E21056;
+      animation: bounce-down 1.8s ease-in-out infinite;
+    }
+    @keyframes bounce-down {
+      0%, 100% { transform: translateY(0);    opacity: 0.7; }
+      50%       { transform: translateY(10px); opacity: 1;   }
+    }
+
+    /* Shared overlay */
+    .photo-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(5,1,33,0.9) 0%, rgba(5,1,33,0.4) 55%, transparent 100%);
+      opacity: 0; transition: opacity 0.3s ease;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 14px;
+    }
+    .hero-photo-wrap .photo-overlay {
+      background: linear-gradient(to top, rgba(5,1,33,0.8) 0%, rgba(5,1,33,0.3) 50%, transparent 100%);
+      padding: 18px;
+    }
+    @media (min-width: 601px) {
+      .photo-overlay, .hero-photo-wrap .photo-overlay { background: none; }
+      .photo-num { text-shadow: 0 1px 4px rgba(0,0,0,0.9); }
+    }
+    .hero-photo-wrap:hover .photo-overlay,
+    .portrait-item:hover .photo-overlay { opacity: 1; }
+
+    .photo-num {
+      font-family: var(--font-body);
+      font-size: 0.6rem; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--white-60); margin-bottom: 8px;
+    }
+    .dl-btn-sm {
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      padding: 7px 12px;
+      font-family: var(--font-body); font-size: 0.58rem; font-weight: 500;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      text-decoration: none; border: 1px solid; transition: background 0.2s, color 0.2s;
+      color: var(--pink); border-color: var(--pink); background: rgba(226,16,86,0.1);
+    }
+    .dl-btn-sm:hover { background: var(--pink); color: var(--white); }
+    .dl-btn-sm svg { width: 9px; height: 9px; flex-shrink: 0; }
+
+    .carousel-swipe-hint { display: none; }
+
+    /* MINI GALLERIES — one per person/group */
+    .mg { margin: 0 0 40px; }
+    .mg-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 12px; }
+    .mg-title { font-family: var(--font-display); font-size: 24px; letter-spacing: 2px; color: var(--white); }
+    .mg-count { font-family: var(--font-body); font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; color: var(--white-60); }
+    .mg-actions { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-mg-dl, .mg-toggle {
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; cursor: pointer;
+      font-family: var(--font-body); font-size: 0.62rem; font-weight: 500; letter-spacing: 1.5px;
+      text-transform: uppercase; text-decoration: none; border: 1px solid; border-radius: 2px;
+      transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+    }
+    .btn-mg-dl { color: var(--white); background: var(--pink); border-color: var(--pink); }
+    .btn-mg-dl:hover { box-shadow: 0 0 16px 3px var(--pink-glow); }
+    .btn-mg-dl svg { width: 12px; height: 12px; }
+    .mg-toggle { color: var(--teal); border-color: var(--teal); background: transparent; }
+    .mg-toggle:hover { background: var(--teal); color: var(--navy); }
+    .mg-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .mg-item { position: relative; overflow: hidden; border-radius: 3px; cursor: pointer;
+      background: var(--navy-light); aspect-ratio: var(--ar); }
+    .mg-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s ease; }
+    .mg-item:hover img { transform: scale(1.03); }
+    .mg-item:hover .photo-overlay { opacity: 1; }
+    .mg:not(.open) .mg-item { aspect-ratio: 4 / 5; }
+    .mg:not(.open) .mg-item:nth-child(n+5) { display: none; }
+    .mg-more {
+      position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: center;
+      background: rgba(5,1,33,0.6); color: var(--white);
+      font-family: var(--font-display); font-size: 30px; letter-spacing: 3px;
+    }
+    .mg.open .mg-more { display: none; }
+    .mg:not(.open) .mg-item:has(.mg-more) .photo-overlay { display: none; }
+    .mg.open .mg-strip { display: block; column-count: 4; column-gap: 10px; }
+    .mg.open .mg-item { break-inside: avoid; margin-bottom: 10px; }
+    @media (max-width: 900px) { .mg.open .mg-strip { column-count: 3; } }
+    @media (max-width: 600px) {
+      .mg { margin-bottom: 32px; }
+      .mg-head { gap: 10px; }
+      .mg-actions { margin-left: 0; width: 100%; }
+      .mg-toggle, .mg-more { display: none !important; }
+      .mg .mg-strip, .mg.open .mg-strip {
+        display: flex; gap: 8px; overflow-x: auto; column-count: auto;
+        scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+        scrollbar-width: none; padding-bottom: 4px;
+      }
+      .mg-strip::-webkit-scrollbar { display: none; }
+      .mg .mg-item, .mg:not(.open) .mg-item, .mg:not(.open) .mg-item:nth-child(n+5) {
+        display: block; flex: 0 0 auto; height: 300px; max-width: 85vw; aspect-ratio: var(--ar);
+        margin: 0; scroll-snap-align: start;
+      }
+    }
+
+
+    @media (max-width: 600px) {
+      nav { backdrop-filter: none; background: rgba(5,1,33,0.95); }
+      .star { animation-name: twinkle !important; }
+    }
+
+    /* mobile: landscape photos show in full within their grid cell, no crop */
+    .landscape-full { aspect-ratio: 3 / 2; background: var(--navy-light); }
+    .landscape-full img { object-fit: contain; }
+
+    /* desktop: landscape photos instead span the full row width as their own */
+    /* hero-sized block, so they don't visually clash with the portrait grid */
+    @media (min-width: 601px) {
+      .portrait-item.landscape-full { grid-column: 1 / -1; }
+      .portrait-item.landscape-full img { object-fit: cover; }
+    }
+
+    .portrait-grid .scroll-card:only-child,
+    .portrait-grid .portrait-item:only-child:not(.landscape-full) {
+      grid-column: 1 / -1; max-width: 50%; margin: 0 auto;
+    }
+    @media (max-width: 600px) {
+      .portrait-grid .scroll-card:only-child,
+      .portrait-grid .portrait-item:only-child:not(.landscape-full) { grid-column: auto; max-width: none; margin: 0; }
+    }
+
+    .portrait-item.square-full { aspect-ratio: 1 / 1; background: var(--navy-light); }
+    .portrait-item.square-full img { object-fit: contain; }
+
+    .download-cta-note {
+      font-size: 1.1rem !important;
+      font-style: normal !important;
+      font-weight: 500;
+      color: var(--teal) !important;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+      animation: dl-cta-pulse 2.8s ease-in-out infinite;
+    }
+    @keyframes dl-cta-pulse {
+      0%, 100% { text-shadow: 0 0 4px rgba(0,180,204,0.3), 0 0 10px rgba(0,180,204,0.1); opacity: 0.7; }
+      50% { text-shadow: 0 0 12px rgba(0,180,204,1), 0 0 28px rgba(0,180,204,0.7), 0 0 52px rgba(0,180,204,0.3); opacity: 1; }
+    }
+    .please-underline { text-decoration: underline; text-underline-offset: 3px; }
+
+    @media (max-width: 600px) {
+      :root { --pad-x: 20px; }
+
+      nav { position: static; }
+      .page-header { padding-top: 40px; }
+
+      .photos-section { padding-bottom: 32px; }
+
+      .hero-photo-wrap { margin-bottom: 10px; }
+      .hero-photo-wrap img { aspect-ratio: 3 / 2; }
+
+      .photo-overlay {
+        opacity: 1;
+        background: linear-gradient(to top, rgba(5,1,33,0.85) 0%, rgba(5,1,33,0.15) 30%, transparent 55%);
+      }
+
+      .rule-accent { display: none; }
+      .please-underline { text-decoration: none; }
+
+      .portrait-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .neon-cta { padding-top: 36px; }
+    }
+
+    /* NEON CTA */
+    .neon-cta {
+      position: relative; z-index: 1;
+      text-align: center;
+      padding: 60px 0 32px;
+    }
+    .neon-sign-wrap {
+      display: inline-block;
+      position: relative;
+      margin-bottom: 32px;
+    }
+    .neon-sign {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 6vw, 5rem);
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      text-decoration: none;
+      display: block;
+      color: var(--white);
+      animation: neon-flicker 4s ease-in-out infinite;
+      border: 2px solid transparent;
+      padding: 8px 20px;
+      border-radius: 3px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .neon-sign:hover {
+      border-color: var(--pink);
+      box-shadow:
+        0 0 3px 1px #E21056,
+        0 0 8px 2px #E21056,
+        0 0 20px 4px rgba(226,16,86,0.4),
+        0 0 40px 8px rgba(226,16,86,0.15),
+        inset 0 0 8px 1px rgba(226,16,86,0.06);
+    }
+    @keyframes neon-flicker {
+      0%   { text-shadow: 0 0 7px #fff, 0 0 14px #fff, 0 0 28px #E21056, 0 0 56px #E21056, 0 0 90px #E21056; opacity: 1; }
+      4%   { text-shadow: none; opacity: 0.85; }
+      6%   { text-shadow: 0 0 7px #fff, 0 0 14px #fff, 0 0 28px #E21056, 0 0 56px #E21056, 0 0 90px #E21056; opacity: 1; }
+      70%  { text-shadow: 0 0 7px #fff, 0 0 14px #fff, 0 0 28px #E21056, 0 0 56px #E21056, 0 0 90px #E21056; opacity: 1; }
+      72%  { text-shadow: 0 0 4px #fff, 0 0 8px #E21056; opacity: 0.9; }
+      74%  { text-shadow: 0 0 7px #fff, 0 0 14px #fff, 0 0 28px #E21056, 0 0 56px #E21056, 0 0 90px #E21056; opacity: 1; }
+      100% { text-shadow: 0 0 7px #fff, 0 0 14px #fff, 0 0 28px #E21056, 0 0 56px #E21056, 0 0 90px #E21056; opacity: 1; }
+    }
+    .neon-sign-underline {
+      display: block;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--pink), var(--teal), transparent);
+      margin-top: 10px;
+      animation: neon-line-pulse 4s ease-in-out infinite;
+    }
+    @keyframes neon-line-pulse {
+      0%, 100% { opacity: 0.7; box-shadow: 0 0 8px var(--pink); }
+      50%       { opacity: 1;   box-shadow: 0 0 18px var(--pink), 0 0 36px var(--teal); }
+    }
+    .neon-cta-body {
+      max-width: 480px;
+      margin: 0 auto 36px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--white-80);
+      line-height: 1.8;
+    }
+    .neon-cta-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: var(--font-display);
+      font-size: 17px; letter-spacing: 4px; text-transform: uppercase;
+      text-decoration: none;
+      color: var(--teal);
+      border: 1px solid var(--teal);
+      padding: 16px 40px;
+      border-radius: 2px;
+      transition: all 0.25s ease;
+    }
+    .neon-cta-btn:hover {
+      background: var(--teal);
+      color: var(--navy);
+      box-shadow: 0 0 20px 4px var(--teal-glow), 0 0 40px 8px rgba(0,180,204,0.12);
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 40px 0; text-align: center;
+      position: relative; z-index: 1;
+      border-top: 1px solid var(--white-10);
+    }
+    .footer-copy { font-size: 0.78rem; color: var(--white-60); letter-spacing: 1px; }
+
+    /* LIGHTBOX */
+    .lightbox {
+      display: none; position: fixed; inset: 0;
+      background: rgba(3,0,20,0.97);
+      z-index: 200; align-items: center; justify-content: center;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 92vw; max-height: 92vh;
+      object-fit: contain; border-radius: 2px;
+      box-shadow: 0 0 60px rgba(0,0,0,0.8);
+    }
+    .lightbox-close {
+      position: absolute; top: 20px; right: 24px;
+      font-family: var(--font-display); font-size: 13px; letter-spacing: 3px;
+      cursor: pointer; color: var(--white-60); transition: color 0.2s;
+    }
+    .lightbox-close:hover { color: var(--pink); }
+    .lightbox-nav {
+      position: absolute; font-size: 28px; cursor: pointer;
+      color: var(--white-60); transition: color 0.2s;
+      padding: 20px; user-select: none;
+    }
+    .lightbox-nav:hover { color: var(--teal); }
+    .lightbox-prev { left: 16px; }
+    .lightbox-next { right: 16px; }
+    .lightbox-counter {
+      position: absolute; bottom: 20px;
+      font-family: var(--font-display); font-size: 13px; letter-spacing: 3px;
+      color: var(--white-60);
+    }
+    .swipe-hint {
+      position: absolute; bottom: 52px; right: 24px;
+      font-family: var(--font-display); font-size: 36px; letter-spacing: 3px;
+      color: #fff; pointer-events: none;
+      opacity: 0; transition: opacity 0.4s ease;
+    }
+    .swipe-hint.visible {
+      animation: swipe-glow-pulse 1.6s ease-in-out infinite;
+      opacity: 0.75;
+    }
+    @keyframes swipe-glow-pulse {
+      0%, 100% { text-shadow: 0 0 8px #E21056, 0 0 20px #E21056, 0 0 40px #E21056aa; opacity: 0.75; }
+      50%       { text-shadow: 0 0 14px #ff3a7a, 0 0 35px #E21056, 0 0 70px #E21056, 0 0 100px #E21056cc; opacity: 1; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <div id="stars"></div>
+  <div class="milky-way"></div>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo"><img src="Luz By LJ Logo 2.png" alt="Luz by LJ"></a>
+      <a href="https://luzbylj.com" target="_blank" rel="noopener" class="nav-main-btn">Main Site</a>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <p class="eyebrow">Your Gallery</p>
+    <h1 class="page-title">Def Poetry Slam</h1>
+    <div class="rule-accent"></div>
+    <p class="page-subtitle">It was great to be part of this event, and I&#x27;m looking forward to the next ones!</p>
+    <p class="page-subtitle" style="margin-top: 14px;">If you have any questions about your photos, feel free to email me at <a href="mailto:LuzByLJ@gmail.com" style="color: var(--teal); text-decoration: none;">LuzByLJ@gmail.com</a>, or click the Book Now button for an official inquiry.</p>
+    <div style="margin-top: 26px;"><a href="https://luzbylj.com" target="_blank" rel="noopener" class="neon-cta-btn book-now-glow">Book Now &rarr;</a></div>
+  </div>
+
+  <section class="photos-section">
+    <div class="container">
+
+      <p class="download-note download-cta-note">Scroll to the bottom of the page for a "Download All" button.</p>
+      <p class="download-note">(These downloads are optimized for social media/web. Full resolution files at the bottom via Google Drive.)</p>
+
+      <div class="portrait-carousel-wrap">
+
+      <div class="hero-photo-wrap" data-index="0" onclick="openLightbox(0)">
+        <img src="https://res.cloudinary.com/diitxd6ou/image/upload/w_1200,f_auto,q_auto/Def_Poetry_Slam-28_b2gyd4" alt="Def Poetry Slam — 1">
+        <div class="photo-overlay">
+          <div class="photo-num">Photo 1 of 106</div>
+          <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam-28_b2gyd4" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+        </div>
+      </div>
+
+      
+
+      <div style="height: 32px;"></div>
+
+      <div class="mg">
+        <div class="mg-head">
+          
+          <span class="mg-count">7 photos</span>
+          <div class="mg-actions"><a class="btn-mg-dl" href="https://api.cloudinary.com/v1_1/diitxd6ou/image/generate_archive?expires_at=9999999999&mode=download&public_ids%5B%5D=Def_Poetry_Slam-25_db74uq&public_ids%5B%5D=Def_Poetry_Slam-15_xofpzt&public_ids%5B%5D=Def_Poetry_Slam_1-51_gaikz6&public_ids%5B%5D=Def_Poetry_Slam_1-52_y0suwu&public_ids%5B%5D=Def_Poetry_Slam_1-53_qmwf2w&public_ids%5B%5D=Def_Poetry_Slam_1-54_rjqrud&public_ids%5B%5D=Def_Poetry_Slam-22_mwwln6&target_format=zip&target_public_id=Def_Poetry_Slam_Poet_1&timestamp=1798063005&signature=21e455d91f5c74963a0553934dc78cf6f4f41e02&api_key=713587951621493" target="_blank" rel="noopener" data-ids="Def_Poetry_Slam-25_db74uq,Def_Poetry_Slam-15_xofpzt,Def_Poetry_Slam_1-51_gaikz6,Def_Poetry_Slam_1-52_y0suwu,Def_Poetry_Slam_1-53_qmwf2w,Def_Poetry_Slam_1-54_rjqrud,Def_Poetry_Slam-22_mwwln6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download All (7)</a><button class="mg-toggle" type="button" onclick="mgToggle(event, this)" data-n="7">View all 7</button></div>
+        </div>
+        <div class="mg-strip">
+          <div class="mg-item is-land" style="--ar: 4608 / 3072" data-index="1" onclick="openLightbox(1)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam-25_db74uq" alt="Def Poetry Slam — 2">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 2 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam-25_db74uq" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item is-land" style="--ar: 4258 / 2839" data-index="2" onclick="openLightbox(2)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam-15_xofpzt" alt="Def Poetry Slam — 3">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 3 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam-15_xofpzt" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item is-land" style="--ar: 4078 / 2719" data-index="3" onclick="openLightbox(3)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam_1-51_gaikz6" alt="Def Poetry Slam — 4">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 4 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam_1-51_gaikz6" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item is-land" style="--ar: 3738 / 2492" data-index="4" onclick="openLightbox(4)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam_1-52_y0suwu" alt="Def Poetry Slam — 5">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 5 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam_1-52_y0suwu" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div><div class="mg-more" onclick="mgToggle(event, this)">+3 more</div>
+          </div><div class="mg-item" style="--ar: 2625 / 3937" data-index="5" onclick="openLightbox(5)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam_1-53_qmwf2w" alt="Def Poetry Slam — 6">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 6 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam_1-53_qmwf2w" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item" style="--ar: 2768 / 4152" data-index="6" onclick="openLightbox(6)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam_1-54_rjqrud" alt="Def Poetry Slam — 7">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 7 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam_1-54_rjqrud" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item is-land" style="--ar: 4367 / 2911" data-index="7" onclick="openLightbox(7)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam-22_mwwln6" alt="Def Poetry Slam — 8">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 8 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam-22_mwwln6" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mg">
+        <div class="mg-head">
+          
+          <span class="mg-count">8 photos</span>
+          <div class="mg-actions"><a class="btn-mg-dl" href="https://api.cloudinary.com/v1_1/diitxd6ou/image/generate_archive?expires_at=9999999999&mode=download&public_ids%5B%5D=Def_Poetry_Slam_1-57_wn4eco&public_ids%5B%5D=Def_Poetry_Slam_1-77_amyv42&public_ids%5B%5D=Def_Poetry_Slam_1-78_p6qazn&public_ids%5B%5D=Def_Poetry_Slam_1-79_kvskoe&public_ids%5B%5D=Def_Poetry_Slam-19_lvtmdy&public_ids%5B%5D=Def_Poetry_Slam_1-81_nnch2z&public_ids%5B%5D=Def_Poetry_Slam_1-82_r3jczh&public_ids%5B%5D=Def_Poetry_Slam_1-83_lckqel&target_format=zip&target_public_id=Def_Poetry_Slam_Poet_2&timestamp=1798063005&signature=f52cd18c75613beaac1a4350e9b9831bfb042247&api_key=713587951621493" target="_blank" rel="noopener" data-ids="Def_Poetry_Slam_1-57_wn4eco,Def_Poetry_Slam_1-77_amyv42,Def_Poetry_Slam_1-78_p6qazn,Def_Poetry_Slam_1-79_kvskoe,Def_Poetry_Slam-19_lvtmdy,Def_Poetry_Slam_1-81_nnch2z,Def_Poetry_Slam_1-82_r3jczh,Def_Poetry_Slam_1-83_lckqel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download All (8)</a><button class="mg-toggle" type="button" onclick="mgToggle(event, this)" data-n="8">View all 8</button></div>
+        </div>
+        <div class="mg-strip">
+          <div class="mg-item" style="--ar: 2242 / 3363" data-index="8" onclick="openLightbox(8)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam_1-57_wn4eco" alt="Def Poetry Slam — 9">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 9 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam_1-57_wn4eco" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item" style="--ar: 3879 / 5819" data-index="9" onclick="openLightbox(9)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam_1-77_amyv42" alt="Def Poetry Slam — 10">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 10 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam_1-77_amyv42" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item" style="--ar: 3763 / 5645" data-index="10" onclick="openLightbox(10)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam_1-78_p6qazn" alt="Def Poetry Slam — 11">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 11 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam_1-78_p6qazn" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item" style="--ar: 3783 / 5674" data-index="11" onclick="openLightbox(11)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam_1-79_kvskoe" alt="Def Poetry Slam — 12">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 12 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam_1-79_kvskoe" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div><div class="mg-more" onclick="mgToggle(event, this)">+4 more</div>
+          </div><div class="mg-item" style="--ar: 4429 / 6644" data-index="12" onclick="openLightbox(12)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam-19_lvtmdy" alt="Def Poetry Slam — 13">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 13 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam-19_lvtmdy" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item is-land" style="--ar: 7008 / 4672" data-index="13" onclick="openLightbox(13)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam_1-81_nnch2z" alt="Def Poetry Slam — 14">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 14 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam_1-81_nnch2z" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item is-land" style="--ar: 7008 / 4672" data-index="14" onclick="openLightbox(14)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam_1-82_r3jczh" alt="Def Poetry Slam — 15">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 15 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam_1-82_r3jczh" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item" style="--ar: 3847 / 5770" data-index="15" onclick="openLightbox(15)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam_1-83_lckqel" alt="Def Poetry Slam — 16">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 16 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam_1-83_lckqel" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mg">
+        <div class="mg-head">
+          
+          <span class="mg-count">1 photo</span>
+          <div class="mg-actions"><a class="btn-mg-dl" href="https://api.cloudinary.com/v1_1/diitxd6ou/image/generate_archive?expires_at=9999999999&mode=download&public_ids%5B%5D=Def_Poetry_Slam-31_aegaxp&target_format=zip&target_public_id=Def_Poetry_Slam_Poet_3&timestamp=1798063005&signature=78d3a22749c5b208c7897e29329ff0634cd6e473&api_key=713587951621493" target="_blank" rel="noopener" data-ids="Def_Poetry_Slam-31_aegaxp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download All (1)</a></div>
+        </div>
+        <div class="mg-strip">
+          <div class="mg-item" style="--ar: 3531 / 5297" data-index="16" onclick="openLightbox(16)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam-31_aegaxp" alt="Def Poetry Slam — 17">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 17 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam-31_aegaxp" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mg">
+        <div class="mg-head">
+          
+          <span class="mg-count">3 photos</span>
+          <div class="mg-actions"><a class="btn-mg-dl" href="https://api.cloudinary.com/v1_1/diitxd6ou/image/generate_archive?expires_at=9999999999&mode=download&public_ids%5B%5D=Def_Poetry_Slam-2-7_bhpbq7&public_ids%5B%5D=Def_Poetry_Slam-24_xxqfm8&public_ids%5B%5D=Def_Poetry_Slam-32_casy8i&target_format=zip&target_public_id=Def_Poetry_Slam_Poet_4&timestamp=1798063005&signature=eed54317ed3acecf9976ba0eaa2fb832654e89f2&api_key=713587951621493" target="_blank" rel="noopener" data-ids="Def_Poetry_Slam-2-7_bhpbq7,Def_Poetry_Slam-24_xxqfm8,Def_Poetry_Slam-32_casy8i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download All (3)</a></div>
+        </div>
+        <div class="mg-strip">
+          <div class="mg-item is-land" style="--ar: 4835 / 3223" data-index="17" onclick="openLightbox(17)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam-2-7_bhpbq7" alt="Def Poetry Slam — 18">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 18 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam-2-7_bhpbq7" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item" style="--ar: 2049 / 3073" data-index="18" onclick="openLightbox(18)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam-24_xxqfm8" alt="Def Poetry Slam — 19">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 19 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam-24_xxqfm8" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item is-land" style="--ar: 5734 / 3823" data-index="19" onclick="openLightbox(19)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam-32_casy8i" alt="Def Poetry Slam — 20">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 20 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam-32_casy8i" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mg">
+        <div class="mg-head">
+          
+          <span class="mg-count">4 photos</span>
+          <div class="mg-actions"><a class="btn-mg-dl" href="https://api.cloudinary.com/v1_1/diitxd6ou/image/generate_archive?expires_at=9999999999&mode=download&public_ids%5B%5D=Def_Poetry_Slam-11_jx2sqa&public_ids%5B%5D=Def_Poetry_Slam-3-3_x6cfbj&public_ids%5B%5D=Def_Poetry_Slam-2-2_gnoyaf&public_ids%5B%5D=Def_Poetry_Slam-7_nwxu9j&target_format=zip&target_public_id=Def_Poetry_Slam_Poet_5&timestamp=1798063005&signature=e87382777947c12bc8e33cde9457624b0e7e294b&api_key=713587951621493" target="_blank" rel="noopener" data-ids="Def_Poetry_Slam-11_jx2sqa,Def_Poetry_Slam-3-3_x6cfbj,Def_Poetry_Slam-2-2_gnoyaf,Def_Poetry_Slam-7_nwxu9j"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download All (4)</a></div>
+        </div>
+        <div class="mg-strip">
+          <div class="mg-item is-land" style="--ar: 6203 / 4135" data-index="20" onclick="openLightbox(20)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam-11_jx2sqa" alt="Def Poetry Slam — 21">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 21 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam-11_jx2sqa" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item is-land" style="--ar: 6740 / 4493" data-index="21" onclick="openLightbox(21)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam-3-3_x6cfbj" alt="Def Poetry Slam — 22">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 22 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam-3-3_x6cfbj" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item is-land" style="--ar: 6199 / 4133" data-index="22" onclick="openLightbox(22)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam-2-2_gnoyaf" alt="Def Poetry Slam — 23">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 23 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam-2-2_gnoyaf" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item is-land" style="--ar: 7008 / 4672" data-index="23" onclick="openLightbox(23)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam-7_nwxu9j" alt="Def Poetry Slam — 24">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 24 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam-7_nwxu9j" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mg">
+        <div class="mg-head">
+          
+          <span class="mg-count">4 photos</span>
+          <div class="mg-actions"><a class="btn-mg-dl" href="https://api.cloudinary.com/v1_1/diitxd6ou/image/generate_archive?expires_at=9999999999&mode=download&public_ids%5B%5D=Def_Poetry_Slam-4-4_shpb7l&public_ids%5B%5D=Def_Poetry_Slam-3-7_el4fmq&public_ids%5B%5D=Def_Poetry_Slam-2-8_l0swdb&public_ids%5B%5D=Def_Poetry_Slam-33_itzblu&target_format=zip&target_public_id=Def_Poetry_Slam_Poet_6&timestamp=1798063005&signature=363be0afd7c51d85fc10d2c38bd788ccbfc9d908&api_key=713587951621493" target="_blank" rel="noopener" data-ids="Def_Poetry_Slam-4-4_shpb7l,Def_Poetry_Slam-3-7_el4fmq,Def_Poetry_Slam-2-8_l0swdb,Def_Poetry_Slam-33_itzblu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download All (4)</a></div>
+        </div>
+        <div class="mg-strip">
+          <div class="mg-item is-land" style="--ar: 6029 / 4019" data-index="24" onclick="openLightbox(24)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam-4-4_shpb7l" alt="Def Poetry Slam — 25">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 25 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam-4-4_shpb7l" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item" style="--ar: 2474 / 3711" data-index="25" onclick="openLightbox(25)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam-3-7_el4fmq" alt="Def Poetry Slam — 26">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 26 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam-3-7_el4fmq" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item is-land" style="--ar: 5727 / 3818" data-index="26" onclick="openLightbox(26)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam-2-8_l0swdb" alt="Def Poetry Slam — 27">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 27 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam-2-8_l0swdb" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item is-land" style="--ar: 5870 / 3913" data-index="27" onclick="openLightbox(27)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam-33_itzblu" alt="Def Poetry Slam — 28">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 28 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam-33_itzblu" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mg">
+        <div class="mg-head">
+          
+          <span class="mg-count">4 photos</span>
+          <div class="mg-actions"><a class="btn-mg-dl" href="https://api.cloudinary.com/v1_1/diitxd6ou/image/generate_archive?expires_at=9999999999&mode=download&public_ids%5B%5D=Def_Poetry_Slam_1-73_q0gly6&public_ids%5B%5D=Def_Poetry_Slam_1-74_it61rw&public_ids%5B%5D=Def_Poetry_Slam_1-75_jbydrj&public_ids%5B%5D=Def_Poetry_Slam_1-76_zdqvd4&target_format=zip&target_public_id=Def_Poetry_Slam_Poet_7&timestamp=1798063005&signature=f337761cda4a322712dd1d0887c003764e44a1d8&api_key=713587951621493" target="_blank" rel="noopener" data-ids="Def_Poetry_Slam_1-73_q0gly6,Def_Poetry_Slam_1-74_it61rw,Def_Poetry_Slam_1-75_jbydrj,Def_Poetry_Slam_1-76_zdqvd4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download All (4)</a></div>
+        </div>
+        <div class="mg-strip">
+          <div class="mg-item is-land" style="--ar: 5583 / 3722" data-index="28" onclick="openLightbox(28)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam_1-73_q0gly6" alt="Def Poetry Slam — 29">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 29 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam_1-73_q0gly6" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item" style="--ar: 3659 / 5488" data-index="29" onclick="openLightbox(29)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam_1-74_it61rw" alt="Def Poetry Slam — 30">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 30 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam_1-74_it61rw" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item" style="--ar: 3640 / 5460" data-index="30" onclick="openLightbox(30)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam_1-75_jbydrj" alt="Def Poetry Slam — 31">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 31 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam_1-75_jbydrj" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item" style="--ar: 3668 / 5502" data-index="31" onclick="openLightbox(31)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam_1-76_zdqvd4" alt="Def Poetry Slam — 32">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 32 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam_1-76_zdqvd4" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mg">
+        <div class="mg-head">
+          
+          <span class="mg-count">2 photos</span>
+          <div class="mg-actions"><a class="btn-mg-dl" href="https://api.cloudinary.com/v1_1/diitxd6ou/image/generate_archive?expires_at=9999999999&mode=download&public_ids%5B%5D=Def_Poetry_Slam_1-84_smoqyk&public_ids%5B%5D=Def_Poetry_Slam_1-85_j6pog5&target_format=zip&target_public_id=Def_Poetry_Slam_Poet_8&timestamp=1798063005&signature=e68c53be1e4e393fcedd6eed2d1babe420b9c9f5&api_key=713587951621493" target="_blank" rel="noopener" data-ids="Def_Poetry_Slam_1-84_smoqyk,Def_Poetry_Slam_1-85_j6pog5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download All (2)</a></div>
+        </div>
+        <div class="mg-strip">
+          <div class="mg-item is-land" style="--ar: 4831 / 3221" data-index="32" onclick="openLightbox(32)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam_1-84_smoqyk" alt="Def Poetry Slam — 33">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 33 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam_1-84_smoqyk" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item" style="--ar: 2475 / 3712" data-index="33" onclick="openLightbox(33)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam_1-85_j6pog5" alt="Def Poetry Slam — 34">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 34 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam_1-85_j6pog5" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mg">
+        <div class="mg-head">
+          
+          <span class="mg-count">7 photos</span>
+          <div class="mg-actions"><a class="btn-mg-dl" href="https://api.cloudinary.com/v1_1/diitxd6ou/image/generate_archive?expires_at=9999999999&mode=download&public_ids%5B%5D=Def_Poetry_Slam_1-86_eompic&public_ids%5B%5D=Def_Poetry_Slam_1-87_kvx48d&public_ids%5B%5D=Def_Poetry_Slam_1-88_hcj9jm&public_ids%5B%5D=Def_Poetry_Slam_1-89_cnkcgb&public_ids%5B%5D=Def_Poetry_Slam-3-5_yacdbg&public_ids%5B%5D=Def_Poetry_Slam-2-5_sctpen&public_ids%5B%5D=Def_Poetry_Slam-13_s1mf5n&target_format=zip&target_public_id=Def_Poetry_Slam_Poet_9&timestamp=1798063005&signature=cd5693933f2acfd2a17f6260c6a53af416d370ca&api_key=713587951621493" target="_blank" rel="noopener" data-ids="Def_Poetry_Slam_1-86_eompic,Def_Poetry_Slam_1-87_kvx48d,Def_Poetry_Slam_1-88_hcj9jm,Def_Poetry_Slam_1-89_cnkcgb,Def_Poetry_Slam-3-5_yacdbg,Def_Poetry_Slam-2-5_sctpen,Def_Poetry_Slam-13_s1mf5n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download All (7)</a><button class="mg-toggle" type="button" onclick="mgToggle(event, this)" data-n="7">View all 7</button></div>
+        </div>
+        <div class="mg-strip">
+          <div class="mg-item is-land" style="--ar: 4296 / 2864" data-index="34" onclick="openLightbox(34)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam_1-86_eompic" alt="Def Poetry Slam — 35">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 35 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam_1-86_eompic" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item is-land" style="--ar: 4296 / 2864" data-index="35" onclick="openLightbox(35)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam_1-87_kvx48d" alt="Def Poetry Slam — 36">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 36 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam_1-87_kvx48d" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item" style="--ar: 2440 / 3660" data-index="36" onclick="openLightbox(36)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam_1-88_hcj9jm" alt="Def Poetry Slam — 37">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 37 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam_1-88_hcj9jm" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item" style="--ar: 2944 / 4416" data-index="37" onclick="openLightbox(37)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam_1-89_cnkcgb" alt="Def Poetry Slam — 38">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 38 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam_1-89_cnkcgb" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div><div class="mg-more" onclick="mgToggle(event, this)">+3 more</div>
+          </div><div class="mg-item is-land" style="--ar: 7008 / 4672" data-index="38" onclick="openLightbox(38)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam-3-5_yacdbg" alt="Def Poetry Slam — 39">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 39 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam-3-5_yacdbg" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item is-land" style="--ar: 5673 / 3782" data-index="39" onclick="openLightbox(39)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam-2-5_sctpen" alt="Def Poetry Slam — 40">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 40 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam-2-5_sctpen" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item is-land" style="--ar: 5601 / 3734" data-index="40" onclick="openLightbox(40)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam-13_s1mf5n" alt="Def Poetry Slam — 41">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 41 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam-13_s1mf5n" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mg">
+        <div class="mg-head">
+          
+          <span class="mg-count">3 photos</span>
+          <div class="mg-actions"><a class="btn-mg-dl" href="https://api.cloudinary.com/v1_1/diitxd6ou/image/generate_archive?expires_at=9999999999&mode=download&public_ids%5B%5D=Def_Poetry_Slam_1-93_ez2uvd&public_ids%5B%5D=Def_Poetry_Slam_1-94_w5ycto&public_ids%5B%5D=Def_Poetry_Slam_1-95_frv8gv&target_format=zip&target_public_id=Def_Poetry_Slam_Poet_10&timestamp=1798063005&signature=ad36388a280a90c363cdfffd18f9d64207810906&api_key=713587951621493" target="_blank" rel="noopener" data-ids="Def_Poetry_Slam_1-93_ez2uvd,Def_Poetry_Slam_1-94_w5ycto,Def_Poetry_Slam_1-95_frv8gv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download All (3)</a></div>
+        </div>
+        <div class="mg-strip">
+          <div class="mg-item is-land" style="--ar: 5278 / 3519" data-index="41" onclick="openLightbox(41)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam_1-93_ez2uvd" alt="Def Poetry Slam — 42">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 42 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam_1-93_ez2uvd" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item" style="--ar: 3323 / 4985" data-index="42" onclick="openLightbox(42)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam_1-94_w5ycto" alt="Def Poetry Slam — 43">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 43 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam_1-94_w5ycto" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item" style="--ar: 2855 / 4283" data-index="43" onclick="openLightbox(43)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam_1-95_frv8gv" alt="Def Poetry Slam — 44">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 44 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam_1-95_frv8gv" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mg">
+        <div class="mg-head">
+          
+          <span class="mg-count">4 photos</span>
+          <div class="mg-actions"><a class="btn-mg-dl" href="https://api.cloudinary.com/v1_1/diitxd6ou/image/generate_archive?expires_at=9999999999&mode=download&public_ids%5B%5D=Def_Poetry_Slam_1-96_uhyz3p&public_ids%5B%5D=Def_Poetry_Slam_1-97_e8hh0l&public_ids%5B%5D=Def_Poetry_Slam_1-98_azi04h&public_ids%5B%5D=Def_Poetry_Slam_1-99_t7ciqr&target_format=zip&target_public_id=Def_Poetry_Slam_Poet_11&timestamp=1798063005&signature=1bad9e98544fbc8ad08493a2380ee19be09b1f12&api_key=713587951621493" target="_blank" rel="noopener" data-ids="Def_Poetry_Slam_1-96_uhyz3p,Def_Poetry_Slam_1-97_e8hh0l,Def_Poetry_Slam_1-98_azi04h,Def_Poetry_Slam_1-99_t7ciqr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download All (4)</a></div>
+        </div>
+        <div class="mg-strip">
+          <div class="mg-item is-land" style="--ar: 5609 / 3739" data-index="44" onclick="openLightbox(44)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam_1-96_uhyz3p" alt="Def Poetry Slam — 45">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 45 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam_1-96_uhyz3p" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item" style="--ar: 3591 / 5387" data-index="45" onclick="openLightbox(45)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam_1-97_e8hh0l" alt="Def Poetry Slam — 46">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 46 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam_1-97_e8hh0l" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item" style="--ar: 3697 / 5545" data-index="46" onclick="openLightbox(46)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam_1-98_azi04h" alt="Def Poetry Slam — 47">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 47 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam_1-98_azi04h" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item" style="--ar: 3866 / 5799" data-index="47" onclick="openLightbox(47)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam_1-99_t7ciqr" alt="Def Poetry Slam — 48">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 48 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam_1-99_t7ciqr" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mg">
+        <div class="mg-head">
+          
+          <span class="mg-count">3 photos</span>
+          <div class="mg-actions"><a class="btn-mg-dl" href="https://api.cloudinary.com/v1_1/diitxd6ou/image/generate_archive?expires_at=9999999999&mode=download&public_ids%5B%5D=Def_Poetry_Slam_1-100_cfitcp&public_ids%5B%5D=Def_Poetry_Slam_1-101_nlk3od&public_ids%5B%5D=Def_Poetry_Slam_1-102_nzvoto&target_format=zip&target_public_id=Def_Poetry_Slam_Poet_12&timestamp=1798063005&signature=31d1d26ac3207c723ecc2ccd8dfb9a1014dd81f3&api_key=713587951621493" target="_blank" rel="noopener" data-ids="Def_Poetry_Slam_1-100_cfitcp,Def_Poetry_Slam_1-101_nlk3od,Def_Poetry_Slam_1-102_nzvoto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download All (3)</a></div>
+        </div>
+        <div class="mg-strip">
+          <div class="mg-item" style="--ar: 2594 / 3891" data-index="48" onclick="openLightbox(48)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam_1-100_cfitcp" alt="Def Poetry Slam — 49">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 49 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam_1-100_cfitcp" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item" style="--ar: 2669 / 4003" data-index="49" onclick="openLightbox(49)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam_1-101_nlk3od" alt="Def Poetry Slam — 50">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 50 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam_1-101_nlk3od" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item is-land" style="--ar: 4173 / 2782" data-index="50" onclick="openLightbox(50)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam_1-102_nzvoto" alt="Def Poetry Slam — 51">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 51 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam_1-102_nzvoto" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mg">
+        <div class="mg-head">
+          
+          <span class="mg-count">4 photos</span>
+          <div class="mg-actions"><a class="btn-mg-dl" href="https://api.cloudinary.com/v1_1/diitxd6ou/image/generate_archive?expires_at=9999999999&mode=download&public_ids%5B%5D=Def_Poetry_Slam-5-2_xwteoi&public_ids%5B%5D=Def_Poetry_Slam-4-2_nsijj0&public_ids%5B%5D=Def_Poetry_Slam-3-4_qsxphz&public_ids%5B%5D=Def_Poetry_Slam_1-113_mh66gp&target_format=zip&target_public_id=Def_Poetry_Slam_Poet_13&timestamp=1798063005&signature=913660fbf853081a9c9ce22ff2589a8a91be0685&api_key=713587951621493" target="_blank" rel="noopener" data-ids="Def_Poetry_Slam-5-2_xwteoi,Def_Poetry_Slam-4-2_nsijj0,Def_Poetry_Slam-3-4_qsxphz,Def_Poetry_Slam_1-113_mh66gp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download All (4)</a></div>
+        </div>
+        <div class="mg-strip">
+          <div class="mg-item is-land" style="--ar: 5241 / 3494" data-index="51" onclick="openLightbox(51)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam-5-2_xwteoi" alt="Def Poetry Slam — 52">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 52 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam-5-2_xwteoi" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item is-land" style="--ar: 6221 / 4147" data-index="52" onclick="openLightbox(52)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam-4-2_nsijj0" alt="Def Poetry Slam — 53">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 53 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam-4-2_nsijj0" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item" style="--ar: 3237 / 4856" data-index="53" onclick="openLightbox(53)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam-3-4_qsxphz" alt="Def Poetry Slam — 54">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 54 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam-3-4_qsxphz" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item" style="--ar: 2451 / 3676" data-index="54" onclick="openLightbox(54)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam_1-113_mh66gp" alt="Def Poetry Slam — 55">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 55 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam_1-113_mh66gp" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mg">
+        <div class="mg-head">
+          
+          <span class="mg-count">7 photos</span>
+          <div class="mg-actions"><a class="btn-mg-dl" href="https://api.cloudinary.com/v1_1/diitxd6ou/image/generate_archive?expires_at=9999999999&mode=download&public_ids%5B%5D=Def_Poetry_Slam_1-114_mdzrrb&public_ids%5B%5D=Def_Poetry_Slam_1-117_asx9um&public_ids%5B%5D=Def_Poetry_Slam_1-119_kk4amh&public_ids%5B%5D=Def_Poetry_Slam-3_bffzsa&public_ids%5B%5D=Def_Poetry_Slam-23_lzzfdd&public_ids%5B%5D=Def_Poetry_Slam-26_mnvdut&public_ids%5B%5D=Def_Poetry_Slam-20_rcbavp&target_format=zip&target_public_id=Def_Poetry_Slam_Poet_14&timestamp=1798063005&signature=047f06b670a007b98a291f85ac1adc611eeaa554&api_key=713587951621493" target="_blank" rel="noopener" data-ids="Def_Poetry_Slam_1-114_mdzrrb,Def_Poetry_Slam_1-117_asx9um,Def_Poetry_Slam_1-119_kk4amh,Def_Poetry_Slam-3_bffzsa,Def_Poetry_Slam-23_lzzfdd,Def_Poetry_Slam-26_mnvdut,Def_Poetry_Slam-20_rcbavp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download All (7)</a><button class="mg-toggle" type="button" onclick="mgToggle(event, this)" data-n="7">View all 7</button></div>
+        </div>
+        <div class="mg-strip">
+          <div class="mg-item is-land" style="--ar: 4961 / 3307" data-index="55" onclick="openLightbox(55)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam_1-114_mdzrrb" alt="Def Poetry Slam — 56">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 56 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam_1-114_mdzrrb" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item is-land" style="--ar: 3877 / 2585" data-index="56" onclick="openLightbox(56)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam_1-117_asx9um" alt="Def Poetry Slam — 57">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 57 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam_1-117_asx9um" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item" style="--ar: 3208 / 4812" data-index="57" onclick="openLightbox(57)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam_1-119_kk4amh" alt="Def Poetry Slam — 58">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 58 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam_1-119_kk4amh" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item" style="--ar: 3648 / 5472" data-index="58" onclick="openLightbox(58)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam-3_bffzsa" alt="Def Poetry Slam — 59">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 59 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam-3_bffzsa" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div><div class="mg-more" onclick="mgToggle(event, this)">+3 more</div>
+          </div><div class="mg-item" style="--ar: 3648 / 5472" data-index="59" onclick="openLightbox(59)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam-23_lzzfdd" alt="Def Poetry Slam — 60">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 60 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam-23_lzzfdd" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item is-land" style="--ar: 5469 / 3646" data-index="60" onclick="openLightbox(60)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam-26_mnvdut" alt="Def Poetry Slam — 61">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 61 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam-26_mnvdut" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item is-land" style="--ar: 5393 / 3595" data-index="61" onclick="openLightbox(61)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam-20_rcbavp" alt="Def Poetry Slam — 62">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 62 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam-20_rcbavp" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="height: 32px;"></div>
+
+      <div class="mg">
+        <div class="mg-head">
+          
+          <span class="mg-count">4 photos</span>
+          <div class="mg-actions"><a class="btn-mg-dl" href="https://api.cloudinary.com/v1_1/diitxd6ou/image/generate_archive?expires_at=9999999999&mode=download&public_ids%5B%5D=Def_Poetry_Slam-3-2_apr0b8&public_ids%5B%5D=Def_Poetry_Slam-2-3_icjc8s&public_ids%5B%5D=Def_Poetry_Slam-5_huyugs&public_ids%5B%5D=Def_Poetry_Slam-8_f2czfx&target_format=zip&target_public_id=Def_Poetry_Slam_Around_The_Show&timestamp=1798063005&signature=41f493c31a8e15becfcb5a8611fcb8feb060fdfa&api_key=713587951621493" target="_blank" rel="noopener" data-ids="Def_Poetry_Slam-3-2_apr0b8,Def_Poetry_Slam-2-3_icjc8s,Def_Poetry_Slam-5_huyugs,Def_Poetry_Slam-8_f2czfx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download All (4)</a></div>
+        </div>
+        <div class="mg-strip">
+          <div class="mg-item is-land" style="--ar: 6232 / 4155" data-index="62" onclick="openLightbox(62)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam-3-2_apr0b8" alt="Def Poetry Slam — 63">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 63 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam-3-2_apr0b8" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item is-land" style="--ar: 5686 / 3791" data-index="63" onclick="openLightbox(63)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam-2-3_icjc8s" alt="Def Poetry Slam — 64">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 64 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam-2-3_icjc8s" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item is-land" style="--ar: 6039 / 4026" data-index="64" onclick="openLightbox(64)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam-5_huyugs" alt="Def Poetry Slam — 65">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 65 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam-5_huyugs" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item is-land" style="--ar: 5722 / 3815" data-index="65" onclick="openLightbox(65)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam-8_f2czfx" alt="Def Poetry Slam — 66">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 66 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam-8_f2czfx" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align:center; margin: 56px 0 24px;">
+        <p class="eyebrow" style="margin-bottom:0;">Music</p>
+      </div>
+
+      <div class="mg">
+        <div class="mg-head">
+          <span class="mg-title">Burque Sol</span>
+          <span class="mg-count">40 photos</span>
+          <div class="mg-actions"><a class="btn-mg-dl" href="https://api.cloudinary.com/v1_1/diitxd6ou/image/generate_archive?expires_at=9999999999&mode=download&public_ids%5B%5D=Def_Poetry_Slam_1_a0l52p&public_ids%5B%5D=Def_Poetry_Slam_1-2_osgdpm&public_ids%5B%5D=Def_Poetry_Slam_1-3_rzb373&public_ids%5B%5D=Def_Poetry_Slam_1-4_weslpm&public_ids%5B%5D=Def_Poetry_Slam_1-7_zx2ncw&public_ids%5B%5D=Def_Poetry_Slam_1-8_gpi8d1&public_ids%5B%5D=Def_Poetry_Slam_1-10_oinyel&public_ids%5B%5D=Def_Poetry_Slam_1-11_c7sw3z&public_ids%5B%5D=Def_Poetry_Slam_1-12_i3bwfn&public_ids%5B%5D=Def_Poetry_Slam_1-14_qd5nbu&public_ids%5B%5D=Def_Poetry_Slam-29_bnb3a4&public_ids%5B%5D=Def_Poetry_Slam-21_cmbts7&public_ids%5B%5D=Def_Poetry_Slam-18_on7tw9&target_format=zip&target_public_id=Def_Poetry_Slam_Burque_Sol_Part_1&timestamp=1798063005&signature=d1c5e952e0fa6574c362b45d46d2b9a49f1cf85c&api_key=713587951621493" target="_blank" rel="noopener" data-ids="Def_Poetry_Slam_1_a0l52p,Def_Poetry_Slam_1-2_osgdpm,Def_Poetry_Slam_1-3_rzb373,Def_Poetry_Slam_1-4_weslpm,Def_Poetry_Slam_1-7_zx2ncw,Def_Poetry_Slam_1-8_gpi8d1,Def_Poetry_Slam_1-10_oinyel,Def_Poetry_Slam_1-11_c7sw3z,Def_Poetry_Slam_1-12_i3bwfn,Def_Poetry_Slam_1-14_qd5nbu,Def_Poetry_Slam-29_bnb3a4,Def_Poetry_Slam-21_cmbts7,Def_Poetry_Slam-18_on7tw9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download Part 1 (13)</a><a class="btn-mg-dl" href="https://api.cloudinary.com/v1_1/diitxd6ou/image/generate_archive?expires_at=9999999999&mode=download&public_ids%5B%5D=Def_Poetry_Slam-27_yh11at&public_ids%5B%5D=Def_Poetry_Slam_1-25_qry0du&public_ids%5B%5D=Def_Poetry_Slam_1-27_h33xom&public_ids%5B%5D=Def_Poetry_Slam_1-28_bx90er&public_ids%5B%5D=Def_Poetry_Slam-17_wapq6o&public_ids%5B%5D=Def_Poetry_Slam-4-3_w31iab&public_ids%5B%5D=Def_Poetry_Slam-3-6_ujctjg&public_ids%5B%5D=Def_Poetry_Slam-2-6_lafovy&public_ids%5B%5D=Def_Poetry_Slam-16_fbtbje&public_ids%5B%5D=Def_Poetry_Slam_1-35_exrawy&public_ids%5B%5D=Def_Poetry_Slam_1-36_a1df0w&public_ids%5B%5D=Def_Poetry_Slam_1-37_iqtjif&public_ids%5B%5D=Def_Poetry_Slam-14_c5k3sd&public_ids%5B%5D=Def_Poetry_Slam-12_jykv91&public_ids%5B%5D=Def_Poetry_Slam_1-42_naycbu&target_format=zip&target_public_id=Def_Poetry_Slam_Burque_Sol_Part_2&timestamp=1798063005&signature=aee4d6a78fa352b740f3a8e214411e26d6a4ac4c&api_key=713587951621493" target="_blank" rel="noopener" data-ids="Def_Poetry_Slam-27_yh11at,Def_Poetry_Slam_1-25_qry0du,Def_Poetry_Slam_1-27_h33xom,Def_Poetry_Slam_1-28_bx90er,Def_Poetry_Slam-17_wapq6o,Def_Poetry_Slam-4-3_w31iab,Def_Poetry_Slam-3-6_ujctjg,Def_Poetry_Slam-2-6_lafovy,Def_Poetry_Slam-16_fbtbje,Def_Poetry_Slam_1-35_exrawy,Def_Poetry_Slam_1-36_a1df0w,Def_Poetry_Slam_1-37_iqtjif,Def_Poetry_Slam-14_c5k3sd,Def_Poetry_Slam-12_jykv91,Def_Poetry_Slam_1-42_naycbu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download Part 2 (15)</a><a class="btn-mg-dl" href="https://api.cloudinary.com/v1_1/diitxd6ou/image/generate_archive?expires_at=9999999999&mode=download&public_ids%5B%5D=Def_Poetry_Slam_1-43_ypiu2m&public_ids%5B%5D=Def_Poetry_Slam_1-44_r0vorh&public_ids%5B%5D=Def_Poetry_Slam-30_z3qppe&public_ids%5B%5D=Def_Poetry_Slam_1-46_chfefn&public_ids%5B%5D=Def_Poetry_Slam_1-47_kezj9k&public_ids%5B%5D=Def_Poetry_Slam_1-48_onprqi&public_ids%5B%5D=Def_Poetry_Slam-4_erh3zg&public_ids%5B%5D=Def_Poetry_Slam-2_cretpw&public_ids%5B%5D=Def_Poetry_Slam-9_zzqv36&public_ids%5B%5D=Def_Poetry_Slam_slvfbf&public_ids%5B%5D=Def_Poetry_Jam-2-2_r4iqvz&public_ids%5B%5D=Def_Poetry_Jam-2_lnaefp&target_format=zip&target_public_id=Def_Poetry_Slam_Burque_Sol_Part_3&timestamp=1798063005&signature=660b9fbe4d5fe3d002fd7534ada55cde424cdce9&api_key=713587951621493" target="_blank" rel="noopener" data-ids="Def_Poetry_Slam_1-43_ypiu2m,Def_Poetry_Slam_1-44_r0vorh,Def_Poetry_Slam-30_z3qppe,Def_Poetry_Slam_1-46_chfefn,Def_Poetry_Slam_1-47_kezj9k,Def_Poetry_Slam_1-48_onprqi,Def_Poetry_Slam-4_erh3zg,Def_Poetry_Slam-2_cretpw,Def_Poetry_Slam-9_zzqv36,Def_Poetry_Slam_slvfbf,Def_Poetry_Jam-2-2_r4iqvz,Def_Poetry_Jam-2_lnaefp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download Part 3 (12)</a><button class="mg-toggle" type="button" onclick="mgToggle(event, this)" data-n="40">View all 40</button></div>
+        </div>
+        <div class="mg-strip">
+          <div class="mg-item is-land" style="--ar: 4065 / 2710" data-index="66" onclick="openLightbox(66)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam_1_a0l52p" alt="Def Poetry Slam — 67">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 67 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam_1_a0l52p" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item is-land" style="--ar: 4009 / 2673" data-index="67" onclick="openLightbox(67)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam_1-2_osgdpm" alt="Def Poetry Slam — 68">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 68 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam_1-2_osgdpm" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item is-land" style="--ar: 4349 / 2899" data-index="68" onclick="openLightbox(68)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam_1-3_rzb373" alt="Def Poetry Slam — 69">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 69 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam_1-3_rzb373" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item is-land" style="--ar: 3989 / 2659" data-index="69" onclick="openLightbox(69)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam_1-4_weslpm" alt="Def Poetry Slam — 70">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 70 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam_1-4_weslpm" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div><div class="mg-more" onclick="mgToggle(event, this)">+36 more</div>
+          </div><div class="mg-item is-land" style="--ar: 4102 / 2735" data-index="70" onclick="openLightbox(70)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam_1-7_zx2ncw" alt="Def Poetry Slam — 71">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 71 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam_1-7_zx2ncw" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item is-land" style="--ar: 3792 / 2528" data-index="71" onclick="openLightbox(71)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam_1-8_gpi8d1" alt="Def Poetry Slam — 72">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 72 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam_1-8_gpi8d1" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item is-land" style="--ar: 4368 / 2912" data-index="72" onclick="openLightbox(72)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam_1-10_oinyel" alt="Def Poetry Slam — 73">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 73 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam_1-10_oinyel" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item is-land" style="--ar: 4368 / 2912" data-index="73" onclick="openLightbox(73)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam_1-11_c7sw3z" alt="Def Poetry Slam — 74">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 74 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam_1-11_c7sw3z" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item is-land" style="--ar: 3772 / 2515" data-index="74" onclick="openLightbox(74)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam_1-12_i3bwfn" alt="Def Poetry Slam — 75">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 75 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam_1-12_i3bwfn" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item is-land" style="--ar: 4069 / 2713" data-index="75" onclick="openLightbox(75)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam_1-14_qd5nbu" alt="Def Poetry Slam — 76">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 76 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam_1-14_qd5nbu" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item" style="--ar: 2604 / 3906" data-index="76" onclick="openLightbox(76)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam-29_bnb3a4" alt="Def Poetry Slam — 77">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 77 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam-29_bnb3a4" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item" style="--ar: 3072 / 4608" data-index="77" onclick="openLightbox(77)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam-21_cmbts7" alt="Def Poetry Slam — 78">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 78 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam-21_cmbts7" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item" style="--ar: 3072 / 4608" data-index="78" onclick="openLightbox(78)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam-18_on7tw9" alt="Def Poetry Slam — 79">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 79 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam-18_on7tw9" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item" style="--ar: 3072 / 4608" data-index="79" onclick="openLightbox(79)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam-27_yh11at" alt="Def Poetry Slam — 80">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 80 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam-27_yh11at" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item is-land" style="--ar: 3808 / 2539" data-index="80" onclick="openLightbox(80)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam_1-25_qry0du" alt="Def Poetry Slam — 81">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 81 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam_1-25_qry0du" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item is-land" style="--ar: 4023 / 2682" data-index="81" onclick="openLightbox(81)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam_1-27_h33xom" alt="Def Poetry Slam — 82">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 82 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam_1-27_h33xom" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item" style="--ar: 2694 / 4041" data-index="82" onclick="openLightbox(82)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam_1-28_bx90er" alt="Def Poetry Slam — 83">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 83 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam_1-28_bx90er" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item is-land" style="--ar: 4608 / 3072" data-index="83" onclick="openLightbox(83)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam-17_wapq6o" alt="Def Poetry Slam — 84">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 84 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam-17_wapq6o" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item is-land" style="--ar: 4331 / 2887" data-index="84" onclick="openLightbox(84)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam-4-3_w31iab" alt="Def Poetry Slam — 85">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 85 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam-4-3_w31iab" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item is-land" style="--ar: 4435 / 2957" data-index="85" onclick="openLightbox(85)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam-3-6_ujctjg" alt="Def Poetry Slam — 86">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 86 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam-3-6_ujctjg" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item is-land" style="--ar: 4425 / 2950" data-index="86" onclick="openLightbox(86)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam-2-6_lafovy" alt="Def Poetry Slam — 87">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 87 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam-2-6_lafovy" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item is-land" style="--ar: 4268 / 2845" data-index="87" onclick="openLightbox(87)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam-16_fbtbje" alt="Def Poetry Slam — 88">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 88 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam-16_fbtbje" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item" style="--ar: 2684 / 4026" data-index="88" onclick="openLightbox(88)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam_1-35_exrawy" alt="Def Poetry Slam — 89">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 89 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam_1-35_exrawy" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item" style="--ar: 2567 / 3850" data-index="89" onclick="openLightbox(89)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam_1-36_a1df0w" alt="Def Poetry Slam — 90">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 90 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam_1-36_a1df0w" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item" style="--ar: 2401 / 3601" data-index="90" onclick="openLightbox(90)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam_1-37_iqtjif" alt="Def Poetry Slam — 91">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 91 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam_1-37_iqtjif" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item" style="--ar: 2789 / 4184" data-index="91" onclick="openLightbox(91)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam-14_c5k3sd" alt="Def Poetry Slam — 92">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 92 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam-14_c5k3sd" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item is-land" style="--ar: 4608 / 3072" data-index="92" onclick="openLightbox(92)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam-12_jykv91" alt="Def Poetry Slam — 93">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 93 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam-12_jykv91" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item is-land" style="--ar: 3836 / 2557" data-index="93" onclick="openLightbox(93)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam_1-42_naycbu" alt="Def Poetry Slam — 94">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 94 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam_1-42_naycbu" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item" style="--ar: 2740 / 4110" data-index="94" onclick="openLightbox(94)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam_1-43_ypiu2m" alt="Def Poetry Slam — 95">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 95 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam_1-43_ypiu2m" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item is-land" style="--ar: 4608 / 3072" data-index="95" onclick="openLightbox(95)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam_1-44_r0vorh" alt="Def Poetry Slam — 96">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 96 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam_1-44_r0vorh" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item is-land" style="--ar: 4608 / 3072" data-index="96" onclick="openLightbox(96)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam-30_z3qppe" alt="Def Poetry Slam — 97">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 97 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam-30_z3qppe" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item is-land" style="--ar: 4608 / 3072" data-index="97" onclick="openLightbox(97)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam_1-46_chfefn" alt="Def Poetry Slam — 98">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 98 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam_1-46_chfefn" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item" style="--ar: 3072 / 4608" data-index="98" onclick="openLightbox(98)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam_1-47_kezj9k" alt="Def Poetry Slam — 99">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 99 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam_1-47_kezj9k" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item" style="--ar: 3072 / 4608" data-index="99" onclick="openLightbox(99)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam_1-48_onprqi" alt="Def Poetry Slam — 100">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 100 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam_1-48_onprqi" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item is-land" style="--ar: 6533 / 4355" data-index="100" onclick="openLightbox(100)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam-4_erh3zg" alt="Def Poetry Slam — 101">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 101 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam-4_erh3zg" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item is-land" style="--ar: 6385 / 4257" data-index="101" onclick="openLightbox(101)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam-2_cretpw" alt="Def Poetry Slam — 102">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 102 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam-2_cretpw" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item is-land" style="--ar: 5823 / 3882" data-index="102" onclick="openLightbox(102)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam-9_zzqv36" alt="Def Poetry Slam — 103">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 103 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam-9_zzqv36" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item is-land" style="--ar: 7008 / 4672" data-index="103" onclick="openLightbox(103)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Slam_slvfbf" alt="Def Poetry Slam — 104">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 104 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Slam_slvfbf" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item is-land" style="--ar: 6444 / 4296" data-index="104" onclick="openLightbox(104)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Jam-2-2_r4iqvz" alt="Def Poetry Slam — 105">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 105 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Jam-2-2_r4iqvz" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div><div class="mg-item is-land" style="--ar: 5651 / 3767" data-index="105" onclick="openLightbox(105)">
+            <img data-mg-src="https://res.cloudinary.com/diitxd6ou/image/upload/w_600,f_auto,q_auto/Def_Poetry_Jam-2_lnaefp" alt="Def Poetry Slam — 106">
+            <div class="photo-overlay">
+              <div class="photo-num">Photo 106 of 106</div>
+              <a class="dl-btn-sm" href="https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/Def_Poetry_Jam-2_lnaefp" target="_blank" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+        <div id="carousel-swipe-hint" class="carousel-swipe-hint">Swipe &nbsp;&#8594;</div>
+      </div><!-- /.portrait-carousel-wrap -->
+
+    </div>
+  </section>
+
+  <!-- Neon CTA -->
+  <section class="neon-cta">
+    <div class="neon-sign-wrap">
+      <a href="https://luzbylj.com" target="_blank" rel="noopener" class="neon-sign">Check out the main site</a>
+      <span class="neon-sign-underline"></span>
+    </div>
+
+    <a href="https://luzbylj.com" target="_blank" rel="noopener" class="neon-cta-btn">
+      Book a session &rarr;
+    </a>
+  </section>
+
+  <div class="download-wrap" id="download-all">
+    <p class="download-wrap-note">Gallery is split into 7 parts to keep each download working reliably.</p>
+    <a href="https://api.cloudinary.com/v1_1/diitxd6ou/image/generate_archive?expires_at=9999999999&mode=download&public_ids%5B%5D=Def_Poetry_Slam-28_b2gyd4&public_ids%5B%5D=Def_Poetry_Slam-25_db74uq&public_ids%5B%5D=Def_Poetry_Slam-15_xofpzt&public_ids%5B%5D=Def_Poetry_Slam_1-51_gaikz6&public_ids%5B%5D=Def_Poetry_Slam_1-52_y0suwu&public_ids%5B%5D=Def_Poetry_Slam_1-53_qmwf2w&public_ids%5B%5D=Def_Poetry_Slam_1-54_rjqrud&public_ids%5B%5D=Def_Poetry_Slam-22_mwwln6&public_ids%5B%5D=Def_Poetry_Slam_1-57_wn4eco&public_ids%5B%5D=Def_Poetry_Slam_1-77_amyv42&public_ids%5B%5D=Def_Poetry_Slam_1-78_p6qazn&public_ids%5B%5D=Def_Poetry_Slam_1-79_kvskoe&public_ids%5B%5D=Def_Poetry_Slam-19_lvtmdy&public_ids%5B%5D=Def_Poetry_Slam_1-81_nnch2z&public_ids%5B%5D=Def_Poetry_Slam_1-82_r3jczh&target_format=zip&target_public_id=Def_Poetry_Slam_Part_1_of_7&timestamp=1798063005&signature=688ead1269594d73d14583cd7348e0a9fad3933a&api_key=713587951621493" target="_blank" rel="noopener" class="btn-download" data-part="1" data-ids="Def_Poetry_Slam-28_b2gyd4,Def_Poetry_Slam-25_db74uq,Def_Poetry_Slam-15_xofpzt,Def_Poetry_Slam_1-51_gaikz6,Def_Poetry_Slam_1-52_y0suwu,Def_Poetry_Slam_1-53_qmwf2w,Def_Poetry_Slam_1-54_rjqrud,Def_Poetry_Slam-22_mwwln6,Def_Poetry_Slam_1-57_wn4eco,Def_Poetry_Slam_1-77_amyv42,Def_Poetry_Slam_1-78_p6qazn,Def_Poetry_Slam_1-79_kvskoe,Def_Poetry_Slam-19_lvtmdy,Def_Poetry_Slam_1-81_nnch2z,Def_Poetry_Slam_1-82_r3jczh">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 16l-5-5h3V4h4v7h3l-5 5zm-7 2h14v2H5v-2z"/></svg>
+      Download All &mdash; Part 1 of 7
+    </a>
+    <a href="https://api.cloudinary.com/v1_1/diitxd6ou/image/generate_archive?expires_at=9999999999&mode=download&public_ids%5B%5D=Def_Poetry_Slam_1-83_lckqel&public_ids%5B%5D=Def_Poetry_Slam-31_aegaxp&public_ids%5B%5D=Def_Poetry_Slam-2-7_bhpbq7&public_ids%5B%5D=Def_Poetry_Slam-24_xxqfm8&public_ids%5B%5D=Def_Poetry_Slam-32_casy8i&public_ids%5B%5D=Def_Poetry_Slam-11_jx2sqa&public_ids%5B%5D=Def_Poetry_Slam-3-3_x6cfbj&public_ids%5B%5D=Def_Poetry_Slam-2-2_gnoyaf&public_ids%5B%5D=Def_Poetry_Slam-7_nwxu9j&public_ids%5B%5D=Def_Poetry_Slam-4-4_shpb7l&public_ids%5B%5D=Def_Poetry_Slam-3-7_el4fmq&public_ids%5B%5D=Def_Poetry_Slam-2-8_l0swdb&public_ids%5B%5D=Def_Poetry_Slam-33_itzblu&public_ids%5B%5D=Def_Poetry_Slam_1-73_q0gly6&public_ids%5B%5D=Def_Poetry_Slam_1-74_it61rw&public_ids%5B%5D=Def_Poetry_Slam_1-75_jbydrj&public_ids%5B%5D=Def_Poetry_Slam_1-76_zdqvd4&public_ids%5B%5D=Def_Poetry_Slam_1-84_smoqyk&target_format=zip&target_public_id=Def_Poetry_Slam_Part_2_of_7&timestamp=1798063005&signature=0c0ee555b93152e3e0e59560364d34ef4d2942eb&api_key=713587951621493" target="_blank" rel="noopener" class="btn-download" data-part="2" data-ids="Def_Poetry_Slam_1-83_lckqel,Def_Poetry_Slam-31_aegaxp,Def_Poetry_Slam-2-7_bhpbq7,Def_Poetry_Slam-24_xxqfm8,Def_Poetry_Slam-32_casy8i,Def_Poetry_Slam-11_jx2sqa,Def_Poetry_Slam-3-3_x6cfbj,Def_Poetry_Slam-2-2_gnoyaf,Def_Poetry_Slam-7_nwxu9j,Def_Poetry_Slam-4-4_shpb7l,Def_Poetry_Slam-3-7_el4fmq,Def_Poetry_Slam-2-8_l0swdb,Def_Poetry_Slam-33_itzblu,Def_Poetry_Slam_1-73_q0gly6,Def_Poetry_Slam_1-74_it61rw,Def_Poetry_Slam_1-75_jbydrj,Def_Poetry_Slam_1-76_zdqvd4,Def_Poetry_Slam_1-84_smoqyk">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 16l-5-5h3V4h4v7h3l-5 5zm-7 2h14v2H5v-2z"/></svg>
+      Download All &mdash; Part 2 of 7
+    </a>
+    <a href="https://api.cloudinary.com/v1_1/diitxd6ou/image/generate_archive?expires_at=9999999999&mode=download&public_ids%5B%5D=Def_Poetry_Slam_1-85_j6pog5&public_ids%5B%5D=Def_Poetry_Slam_1-86_eompic&public_ids%5B%5D=Def_Poetry_Slam_1-87_kvx48d&public_ids%5B%5D=Def_Poetry_Slam_1-88_hcj9jm&public_ids%5B%5D=Def_Poetry_Slam_1-89_cnkcgb&public_ids%5B%5D=Def_Poetry_Slam-3-5_yacdbg&public_ids%5B%5D=Def_Poetry_Slam-2-5_sctpen&public_ids%5B%5D=Def_Poetry_Slam-13_s1mf5n&public_ids%5B%5D=Def_Poetry_Slam_1-93_ez2uvd&public_ids%5B%5D=Def_Poetry_Slam_1-94_w5ycto&public_ids%5B%5D=Def_Poetry_Slam_1-95_frv8gv&public_ids%5B%5D=Def_Poetry_Slam_1-96_uhyz3p&public_ids%5B%5D=Def_Poetry_Slam_1-97_e8hh0l&public_ids%5B%5D=Def_Poetry_Slam_1-98_azi04h&public_ids%5B%5D=Def_Poetry_Slam_1-99_t7ciqr&public_ids%5B%5D=Def_Poetry_Slam_1-100_cfitcp&public_ids%5B%5D=Def_Poetry_Slam_1-101_nlk3od&public_ids%5B%5D=Def_Poetry_Slam_1-102_nzvoto&public_ids%5B%5D=Def_Poetry_Slam-5-2_xwteoi&public_ids%5B%5D=Def_Poetry_Slam-4-2_nsijj0&target_format=zip&target_public_id=Def_Poetry_Slam_Part_3_of_7&timestamp=1798063005&signature=02d3caf5d509d5d1da57fd0d7002bf2a9f79739a&api_key=713587951621493" target="_blank" rel="noopener" class="btn-download" data-part="3" data-ids="Def_Poetry_Slam_1-85_j6pog5,Def_Poetry_Slam_1-86_eompic,Def_Poetry_Slam_1-87_kvx48d,Def_Poetry_Slam_1-88_hcj9jm,Def_Poetry_Slam_1-89_cnkcgb,Def_Poetry_Slam-3-5_yacdbg,Def_Poetry_Slam-2-5_sctpen,Def_Poetry_Slam-13_s1mf5n,Def_Poetry_Slam_1-93_ez2uvd,Def_Poetry_Slam_1-94_w5ycto,Def_Poetry_Slam_1-95_frv8gv,Def_Poetry_Slam_1-96_uhyz3p,Def_Poetry_Slam_1-97_e8hh0l,Def_Poetry_Slam_1-98_azi04h,Def_Poetry_Slam_1-99_t7ciqr,Def_Poetry_Slam_1-100_cfitcp,Def_Poetry_Slam_1-101_nlk3od,Def_Poetry_Slam_1-102_nzvoto,Def_Poetry_Slam-5-2_xwteoi,Def_Poetry_Slam-4-2_nsijj0">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 16l-5-5h3V4h4v7h3l-5 5zm-7 2h14v2H5v-2z"/></svg>
+      Download All &mdash; Part 3 of 7
+    </a>
+    <a href="https://api.cloudinary.com/v1_1/diitxd6ou/image/generate_archive?expires_at=9999999999&mode=download&public_ids%5B%5D=Def_Poetry_Slam-3-4_qsxphz&public_ids%5B%5D=Def_Poetry_Slam_1-113_mh66gp&public_ids%5B%5D=Def_Poetry_Slam_1-114_mdzrrb&public_ids%5B%5D=Def_Poetry_Slam_1-117_asx9um&public_ids%5B%5D=Def_Poetry_Slam_1-119_kk4amh&public_ids%5B%5D=Def_Poetry_Slam-3_bffzsa&public_ids%5B%5D=Def_Poetry_Slam-23_lzzfdd&public_ids%5B%5D=Def_Poetry_Slam-26_mnvdut&public_ids%5B%5D=Def_Poetry_Slam-20_rcbavp&public_ids%5B%5D=Def_Poetry_Slam-3-2_apr0b8&public_ids%5B%5D=Def_Poetry_Slam-2-3_icjc8s&public_ids%5B%5D=Def_Poetry_Slam-5_huyugs&public_ids%5B%5D=Def_Poetry_Slam-8_f2czfx&public_ids%5B%5D=Def_Poetry_Slam_1_a0l52p&target_format=zip&target_public_id=Def_Poetry_Slam_Part_4_of_7&timestamp=1798063005&signature=c089960d6bb2221ee2e6caae4a2f9cb025212b89&api_key=713587951621493" target="_blank" rel="noopener" class="btn-download" data-part="4" data-ids="Def_Poetry_Slam-3-4_qsxphz,Def_Poetry_Slam_1-113_mh66gp,Def_Poetry_Slam_1-114_mdzrrb,Def_Poetry_Slam_1-117_asx9um,Def_Poetry_Slam_1-119_kk4amh,Def_Poetry_Slam-3_bffzsa,Def_Poetry_Slam-23_lzzfdd,Def_Poetry_Slam-26_mnvdut,Def_Poetry_Slam-20_rcbavp,Def_Poetry_Slam-3-2_apr0b8,Def_Poetry_Slam-2-3_icjc8s,Def_Poetry_Slam-5_huyugs,Def_Poetry_Slam-8_f2czfx,Def_Poetry_Slam_1_a0l52p">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 16l-5-5h3V4h4v7h3l-5 5zm-7 2h14v2H5v-2z"/></svg>
+      Download All &mdash; Part 4 of 7
+    </a>
+    <a href="https://api.cloudinary.com/v1_1/diitxd6ou/image/generate_archive?expires_at=9999999999&mode=download&public_ids%5B%5D=Def_Poetry_Slam_1-2_osgdpm&public_ids%5B%5D=Def_Poetry_Slam_1-3_rzb373&public_ids%5B%5D=Def_Poetry_Slam_1-4_weslpm&public_ids%5B%5D=Def_Poetry_Slam_1-7_zx2ncw&public_ids%5B%5D=Def_Poetry_Slam_1-8_gpi8d1&public_ids%5B%5D=Def_Poetry_Slam_1-10_oinyel&public_ids%5B%5D=Def_Poetry_Slam_1-11_c7sw3z&public_ids%5B%5D=Def_Poetry_Slam_1-12_i3bwfn&public_ids%5B%5D=Def_Poetry_Slam_1-14_qd5nbu&public_ids%5B%5D=Def_Poetry_Slam-29_bnb3a4&public_ids%5B%5D=Def_Poetry_Slam-21_cmbts7&public_ids%5B%5D=Def_Poetry_Slam-18_on7tw9&public_ids%5B%5D=Def_Poetry_Slam-27_yh11at&target_format=zip&target_public_id=Def_Poetry_Slam_Part_5_of_7&timestamp=1798063005&signature=b11ad33c3cb051bc345f57100edb5013198e09d9&api_key=713587951621493" target="_blank" rel="noopener" class="btn-download" data-part="5" data-ids="Def_Poetry_Slam_1-2_osgdpm,Def_Poetry_Slam_1-3_rzb373,Def_Poetry_Slam_1-4_weslpm,Def_Poetry_Slam_1-7_zx2ncw,Def_Poetry_Slam_1-8_gpi8d1,Def_Poetry_Slam_1-10_oinyel,Def_Poetry_Slam_1-11_c7sw3z,Def_Poetry_Slam_1-12_i3bwfn,Def_Poetry_Slam_1-14_qd5nbu,Def_Poetry_Slam-29_bnb3a4,Def_Poetry_Slam-21_cmbts7,Def_Poetry_Slam-18_on7tw9,Def_Poetry_Slam-27_yh11at">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 16l-5-5h3V4h4v7h3l-5 5zm-7 2h14v2H5v-2z"/></svg>
+      Download All &mdash; Part 5 of 7
+    </a>
+    <a href="https://api.cloudinary.com/v1_1/diitxd6ou/image/generate_archive?expires_at=9999999999&mode=download&public_ids%5B%5D=Def_Poetry_Slam_1-25_qry0du&public_ids%5B%5D=Def_Poetry_Slam_1-27_h33xom&public_ids%5B%5D=Def_Poetry_Slam_1-28_bx90er&public_ids%5B%5D=Def_Poetry_Slam-17_wapq6o&public_ids%5B%5D=Def_Poetry_Slam-4-3_w31iab&public_ids%5B%5D=Def_Poetry_Slam-3-6_ujctjg&public_ids%5B%5D=Def_Poetry_Slam-2-6_lafovy&public_ids%5B%5D=Def_Poetry_Slam-16_fbtbje&public_ids%5B%5D=Def_Poetry_Slam_1-35_exrawy&public_ids%5B%5D=Def_Poetry_Slam_1-36_a1df0w&public_ids%5B%5D=Def_Poetry_Slam_1-37_iqtjif&public_ids%5B%5D=Def_Poetry_Slam-14_c5k3sd&public_ids%5B%5D=Def_Poetry_Slam-12_jykv91&public_ids%5B%5D=Def_Poetry_Slam_1-42_naycbu&target_format=zip&target_public_id=Def_Poetry_Slam_Part_6_of_7&timestamp=1798063005&signature=92d2fbaffa4b7414dd4495ebc09400b8f1831358&api_key=713587951621493" target="_blank" rel="noopener" class="btn-download" data-part="6" data-ids="Def_Poetry_Slam_1-25_qry0du,Def_Poetry_Slam_1-27_h33xom,Def_Poetry_Slam_1-28_bx90er,Def_Poetry_Slam-17_wapq6o,Def_Poetry_Slam-4-3_w31iab,Def_Poetry_Slam-3-6_ujctjg,Def_Poetry_Slam-2-6_lafovy,Def_Poetry_Slam-16_fbtbje,Def_Poetry_Slam_1-35_exrawy,Def_Poetry_Slam_1-36_a1df0w,Def_Poetry_Slam_1-37_iqtjif,Def_Poetry_Slam-14_c5k3sd,Def_Poetry_Slam-12_jykv91,Def_Poetry_Slam_1-42_naycbu">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 16l-5-5h3V4h4v7h3l-5 5zm-7 2h14v2H5v-2z"/></svg>
+      Download All &mdash; Part 6 of 7
+    </a>
+    <a href="https://api.cloudinary.com/v1_1/diitxd6ou/image/generate_archive?expires_at=9999999999&mode=download&public_ids%5B%5D=Def_Poetry_Slam_1-43_ypiu2m&public_ids%5B%5D=Def_Poetry_Slam_1-44_r0vorh&public_ids%5B%5D=Def_Poetry_Slam-30_z3qppe&public_ids%5B%5D=Def_Poetry_Slam_1-46_chfefn&public_ids%5B%5D=Def_Poetry_Slam_1-47_kezj9k&public_ids%5B%5D=Def_Poetry_Slam_1-48_onprqi&public_ids%5B%5D=Def_Poetry_Slam-4_erh3zg&public_ids%5B%5D=Def_Poetry_Slam-2_cretpw&public_ids%5B%5D=Def_Poetry_Slam-9_zzqv36&public_ids%5B%5D=Def_Poetry_Slam_slvfbf&public_ids%5B%5D=Def_Poetry_Jam-2-2_r4iqvz&public_ids%5B%5D=Def_Poetry_Jam-2_lnaefp&target_format=zip&target_public_id=Def_Poetry_Slam_Part_7_of_7&timestamp=1798063005&signature=10f3ec21db0864c77bad0806cb9244b7db1136a7&api_key=713587951621493" target="_blank" rel="noopener" class="btn-download" data-part="7" data-ids="Def_Poetry_Slam_1-43_ypiu2m,Def_Poetry_Slam_1-44_r0vorh,Def_Poetry_Slam-30_z3qppe,Def_Poetry_Slam_1-46_chfefn,Def_Poetry_Slam_1-47_kezj9k,Def_Poetry_Slam_1-48_onprqi,Def_Poetry_Slam-4_erh3zg,Def_Poetry_Slam-2_cretpw,Def_Poetry_Slam-9_zzqv36,Def_Poetry_Slam_slvfbf,Def_Poetry_Jam-2-2_r4iqvz,Def_Poetry_Jam-2_lnaefp">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 16l-5-5h3V4h4v7h3l-5 5zm-7 2h14v2H5v-2z"/></svg>
+      Download All &mdash; Part 7 of 7
+    </a>
+  </div>
+
+  <div class="download-wrap" style="flex-direction: column; align-items: center; gap: 12px; padding-top: 0; padding-bottom: 80px;">
+    <a href="https://drive.google.com/drive/folders/1_RTcmaeMpsYYmQD1ioGcj9UjwDoT1Y9F" target="_blank" rel="noopener" class="btn-download-fullres">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 16l-5-5h3V4h4v7h3l-5 5zm-7 2h14v2H5v-2z"/></svg>
+      Download Full Res
+    </a>
+    <p class="fullres-note">Full resolution files via Google Drive</p>
+  </div>
+
+  <footer>
+    <p class="footer-copy">&copy; 2026 Luz by LJ · All rights reserved</p>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <span class="lightbox-close" onclick="closeLightbox()">✕ CLOSE</span>
+    <span class="lightbox-nav lightbox-prev" onclick="lightboxNav(-1)">&#8592;</span>
+    <img id="lightbox-img" src="" alt="" onclick="event.stopPropagation()">
+    <span class="lightbox-nav lightbox-next" onclick="lightboxNav(1)">&#8594;</span>
+    <span class="lightbox-counter" id="lightbox-counter"></span>
+    <span class="swipe-hint" id="swipe-hint">Swipe &nbsp;&#8594;</span>
+  </div>
+
+  <script>
+    // Starfield
+    (function() {
+      const container = document.getElementById('stars');
+      for (let i = 0; i < 200; i++) {
+        const s = document.createElement('div');
+        s.className = 'star';
+        const size = Math.random() < 0.1 ? (Math.random() * 2 + 1.5) : (Math.random() * 1.2 + 0.3);
+        const dur = 2.5 + Math.random() * 5;
+        const delay = Math.random() * 6;
+        const isGlow = Math.random() < 0.2;
+        s.style.cssText = `
+          width:${size}px; height:${size}px;
+          left:${Math.random()*100}vw; top:${Math.random()*100}vh;
+          animation: ${isGlow ? 'twinkle-glow' : 'twinkle'} ${dur}s ${delay}s ease-in-out infinite;
+        `;
+        container.appendChild(s);
+      }
+    })();
+
+    // Lightbox
+    const photos = [
+      { id: 'Def_Poetry_Slam-28_b2gyd4', alt: 'Def Poetry Slam — 1' },
+      { id: 'Def_Poetry_Slam-25_db74uq', alt: 'Def Poetry Slam — 2' },
+      { id: 'Def_Poetry_Slam-15_xofpzt', alt: 'Def Poetry Slam — 3' },
+      { id: 'Def_Poetry_Slam_1-51_gaikz6', alt: 'Def Poetry Slam — 4' },
+      { id: 'Def_Poetry_Slam_1-52_y0suwu', alt: 'Def Poetry Slam — 5' },
+      { id: 'Def_Poetry_Slam_1-53_qmwf2w', alt: 'Def Poetry Slam — 6' },
+      { id: 'Def_Poetry_Slam_1-54_rjqrud', alt: 'Def Poetry Slam — 7' },
+      { id: 'Def_Poetry_Slam-22_mwwln6', alt: 'Def Poetry Slam — 8' },
+      { id: 'Def_Poetry_Slam_1-57_wn4eco', alt: 'Def Poetry Slam — 9' },
+      { id: 'Def_Poetry_Slam_1-77_amyv42', alt: 'Def Poetry Slam — 10' },
+      { id: 'Def_Poetry_Slam_1-78_p6qazn', alt: 'Def Poetry Slam — 11' },
+      { id: 'Def_Poetry_Slam_1-79_kvskoe', alt: 'Def Poetry Slam — 12' },
+      { id: 'Def_Poetry_Slam-19_lvtmdy', alt: 'Def Poetry Slam — 13' },
+      { id: 'Def_Poetry_Slam_1-81_nnch2z', alt: 'Def Poetry Slam — 14' },
+      { id: 'Def_Poetry_Slam_1-82_r3jczh', alt: 'Def Poetry Slam — 15' },
+      { id: 'Def_Poetry_Slam_1-83_lckqel', alt: 'Def Poetry Slam — 16' },
+      { id: 'Def_Poetry_Slam-31_aegaxp', alt: 'Def Poetry Slam — 17' },
+      { id: 'Def_Poetry_Slam-2-7_bhpbq7', alt: 'Def Poetry Slam — 18' },
+      { id: 'Def_Poetry_Slam-24_xxqfm8', alt: 'Def Poetry Slam — 19' },
+      { id: 'Def_Poetry_Slam-32_casy8i', alt: 'Def Poetry Slam — 20' },
+      { id: 'Def_Poetry_Slam-11_jx2sqa', alt: 'Def Poetry Slam — 21' },
+      { id: 'Def_Poetry_Slam-3-3_x6cfbj', alt: 'Def Poetry Slam — 22' },
+      { id: 'Def_Poetry_Slam-2-2_gnoyaf', alt: 'Def Poetry Slam — 23' },
+      { id: 'Def_Poetry_Slam-7_nwxu9j', alt: 'Def Poetry Slam — 24' },
+      { id: 'Def_Poetry_Slam-4-4_shpb7l', alt: 'Def Poetry Slam — 25' },
+      { id: 'Def_Poetry_Slam-3-7_el4fmq', alt: 'Def Poetry Slam — 26' },
+      { id: 'Def_Poetry_Slam-2-8_l0swdb', alt: 'Def Poetry Slam — 27' },
+      { id: 'Def_Poetry_Slam-33_itzblu', alt: 'Def Poetry Slam — 28' },
+      { id: 'Def_Poetry_Slam_1-73_q0gly6', alt: 'Def Poetry Slam — 29' },
+      { id: 'Def_Poetry_Slam_1-74_it61rw', alt: 'Def Poetry Slam — 30' },
+      { id: 'Def_Poetry_Slam_1-75_jbydrj', alt: 'Def Poetry Slam — 31' },
+      { id: 'Def_Poetry_Slam_1-76_zdqvd4', alt: 'Def Poetry Slam — 32' },
+      { id: 'Def_Poetry_Slam_1-84_smoqyk', alt: 'Def Poetry Slam — 33' },
+      { id: 'Def_Poetry_Slam_1-85_j6pog5', alt: 'Def Poetry Slam — 34' },
+      { id: 'Def_Poetry_Slam_1-86_eompic', alt: 'Def Poetry Slam — 35' },
+      { id: 'Def_Poetry_Slam_1-87_kvx48d', alt: 'Def Poetry Slam — 36' },
+      { id: 'Def_Poetry_Slam_1-88_hcj9jm', alt: 'Def Poetry Slam — 37' },
+      { id: 'Def_Poetry_Slam_1-89_cnkcgb', alt: 'Def Poetry Slam — 38' },
+      { id: 'Def_Poetry_Slam-3-5_yacdbg', alt: 'Def Poetry Slam — 39' },
+      { id: 'Def_Poetry_Slam-2-5_sctpen', alt: 'Def Poetry Slam — 40' },
+      { id: 'Def_Poetry_Slam-13_s1mf5n', alt: 'Def Poetry Slam — 41' },
+      { id: 'Def_Poetry_Slam_1-93_ez2uvd', alt: 'Def Poetry Slam — 42' },
+      { id: 'Def_Poetry_Slam_1-94_w5ycto', alt: 'Def Poetry Slam — 43' },
+      { id: 'Def_Poetry_Slam_1-95_frv8gv', alt: 'Def Poetry Slam — 44' },
+      { id: 'Def_Poetry_Slam_1-96_uhyz3p', alt: 'Def Poetry Slam — 45' },
+      { id: 'Def_Poetry_Slam_1-97_e8hh0l', alt: 'Def Poetry Slam — 46' },
+      { id: 'Def_Poetry_Slam_1-98_azi04h', alt: 'Def Poetry Slam — 47' },
+      { id: 'Def_Poetry_Slam_1-99_t7ciqr', alt: 'Def Poetry Slam — 48' },
+      { id: 'Def_Poetry_Slam_1-100_cfitcp', alt: 'Def Poetry Slam — 49' },
+      { id: 'Def_Poetry_Slam_1-101_nlk3od', alt: 'Def Poetry Slam — 50' },
+      { id: 'Def_Poetry_Slam_1-102_nzvoto', alt: 'Def Poetry Slam — 51' },
+      { id: 'Def_Poetry_Slam-5-2_xwteoi', alt: 'Def Poetry Slam — 52' },
+      { id: 'Def_Poetry_Slam-4-2_nsijj0', alt: 'Def Poetry Slam — 53' },
+      { id: 'Def_Poetry_Slam-3-4_qsxphz', alt: 'Def Poetry Slam — 54' },
+      { id: 'Def_Poetry_Slam_1-113_mh66gp', alt: 'Def Poetry Slam — 55' },
+      { id: 'Def_Poetry_Slam_1-114_mdzrrb', alt: 'Def Poetry Slam — 56' },
+      { id: 'Def_Poetry_Slam_1-117_asx9um', alt: 'Def Poetry Slam — 57' },
+      { id: 'Def_Poetry_Slam_1-119_kk4amh', alt: 'Def Poetry Slam — 58' },
+      { id: 'Def_Poetry_Slam-3_bffzsa', alt: 'Def Poetry Slam — 59' },
+      { id: 'Def_Poetry_Slam-23_lzzfdd', alt: 'Def Poetry Slam — 60' },
+      { id: 'Def_Poetry_Slam-26_mnvdut', alt: 'Def Poetry Slam — 61' },
+      { id: 'Def_Poetry_Slam-20_rcbavp', alt: 'Def Poetry Slam — 62' },
+      { id: 'Def_Poetry_Slam-3-2_apr0b8', alt: 'Def Poetry Slam — 63' },
+      { id: 'Def_Poetry_Slam-2-3_icjc8s', alt: 'Def Poetry Slam — 64' },
+      { id: 'Def_Poetry_Slam-5_huyugs', alt: 'Def Poetry Slam — 65' },
+      { id: 'Def_Poetry_Slam-8_f2czfx', alt: 'Def Poetry Slam — 66' },
+      { id: 'Def_Poetry_Slam_1_a0l52p', alt: 'Def Poetry Slam — 67' },
+      { id: 'Def_Poetry_Slam_1-2_osgdpm', alt: 'Def Poetry Slam — 68' },
+      { id: 'Def_Poetry_Slam_1-3_rzb373', alt: 'Def Poetry Slam — 69' },
+      { id: 'Def_Poetry_Slam_1-4_weslpm', alt: 'Def Poetry Slam — 70' },
+      { id: 'Def_Poetry_Slam_1-7_zx2ncw', alt: 'Def Poetry Slam — 71' },
+      { id: 'Def_Poetry_Slam_1-8_gpi8d1', alt: 'Def Poetry Slam — 72' },
+      { id: 'Def_Poetry_Slam_1-10_oinyel', alt: 'Def Poetry Slam — 73' },
+      { id: 'Def_Poetry_Slam_1-11_c7sw3z', alt: 'Def Poetry Slam — 74' },
+      { id: 'Def_Poetry_Slam_1-12_i3bwfn', alt: 'Def Poetry Slam — 75' },
+      { id: 'Def_Poetry_Slam_1-14_qd5nbu', alt: 'Def Poetry Slam — 76' },
+      { id: 'Def_Poetry_Slam-29_bnb3a4', alt: 'Def Poetry Slam — 77' },
+      { id: 'Def_Poetry_Slam-21_cmbts7', alt: 'Def Poetry Slam — 78' },
+      { id: 'Def_Poetry_Slam-18_on7tw9', alt: 'Def Poetry Slam — 79' },
+      { id: 'Def_Poetry_Slam-27_yh11at', alt: 'Def Poetry Slam — 80' },
+      { id: 'Def_Poetry_Slam_1-25_qry0du', alt: 'Def Poetry Slam — 81' },
+      { id: 'Def_Poetry_Slam_1-27_h33xom', alt: 'Def Poetry Slam — 82' },
+      { id: 'Def_Poetry_Slam_1-28_bx90er', alt: 'Def Poetry Slam — 83' },
+      { id: 'Def_Poetry_Slam-17_wapq6o', alt: 'Def Poetry Slam — 84' },
+      { id: 'Def_Poetry_Slam-4-3_w31iab', alt: 'Def Poetry Slam — 85' },
+      { id: 'Def_Poetry_Slam-3-6_ujctjg', alt: 'Def Poetry Slam — 86' },
+      { id: 'Def_Poetry_Slam-2-6_lafovy', alt: 'Def Poetry Slam — 87' },
+      { id: 'Def_Poetry_Slam-16_fbtbje', alt: 'Def Poetry Slam — 88' },
+      { id: 'Def_Poetry_Slam_1-35_exrawy', alt: 'Def Poetry Slam — 89' },
+      { id: 'Def_Poetry_Slam_1-36_a1df0w', alt: 'Def Poetry Slam — 90' },
+      { id: 'Def_Poetry_Slam_1-37_iqtjif', alt: 'Def Poetry Slam — 91' },
+      { id: 'Def_Poetry_Slam-14_c5k3sd', alt: 'Def Poetry Slam — 92' },
+      { id: 'Def_Poetry_Slam-12_jykv91', alt: 'Def Poetry Slam — 93' },
+      { id: 'Def_Poetry_Slam_1-42_naycbu', alt: 'Def Poetry Slam — 94' },
+      { id: 'Def_Poetry_Slam_1-43_ypiu2m', alt: 'Def Poetry Slam — 95' },
+      { id: 'Def_Poetry_Slam_1-44_r0vorh', alt: 'Def Poetry Slam — 96' },
+      { id: 'Def_Poetry_Slam-30_z3qppe', alt: 'Def Poetry Slam — 97' },
+      { id: 'Def_Poetry_Slam_1-46_chfefn', alt: 'Def Poetry Slam — 98' },
+      { id: 'Def_Poetry_Slam_1-47_kezj9k', alt: 'Def Poetry Slam — 99' },
+      { id: 'Def_Poetry_Slam_1-48_onprqi', alt: 'Def Poetry Slam — 100' },
+      { id: 'Def_Poetry_Slam-4_erh3zg', alt: 'Def Poetry Slam — 101' },
+      { id: 'Def_Poetry_Slam-2_cretpw', alt: 'Def Poetry Slam — 102' },
+      { id: 'Def_Poetry_Slam-9_zzqv36', alt: 'Def Poetry Slam — 103' },
+      { id: 'Def_Poetry_Slam_slvfbf', alt: 'Def Poetry Slam — 104' },
+      { id: 'Def_Poetry_Jam-2-2_r4iqvz', alt: 'Def Poetry Slam — 105' },
+      { id: 'Def_Poetry_Jam-2_lnaefp', alt: 'Def Poetry Slam — 106' }
+    ];
+    let currentIndex = 0;
+
+    function openLightbox(index) {
+      currentIndex = index;
+      showPhoto();
+      document.getElementById('lightbox').classList.add('open');
+      if (window.innerWidth <= 768) document.getElementById('swipe-hint').classList.add('visible');
+    }
+    function showPhoto() {
+      const p = photos[currentIndex];
+      document.getElementById('lightbox-img').src =
+        'https://res.cloudinary.com/diitxd6ou/image/upload/w_1920,f_auto,q_auto/' + p.id;
+      document.getElementById('lightbox-img').alt = p.alt;
+      document.getElementById('lightbox-counter').textContent = (currentIndex + 1) + ' / ' + photos.length;
+    }
+    function lightboxNav(dir) {
+      currentIndex = (currentIndex + dir + photos.length) % photos.length;
+      showPhoto();
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+      document.getElementById('lightbox-img').src = '';
+    }
+
+    document.getElementById('lightbox').addEventListener('click', function(e) {
+      if (e.target === this) closeLightbox();
+    });
+
+    document.addEventListener('keydown', e => {
+      if (!document.getElementById('lightbox').classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight') lightboxNav(1);
+      if (e.key === 'ArrowLeft') lightboxNav(-1);
+    });
+
+    // Touch swipe
+    let touchStartX = 0, touchStartY = 0, isPinch = false, isSwiping = false;
+    const lb = document.getElementById('lightbox');
+    lb.addEventListener('touchstart', e => {
+      if (e.touches.length > 1) { isPinch = true; return; }
+      isPinch = false; isSwiping = false;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+    lb.addEventListener('touchmove', e => {
+      if (e.touches.length > 1) { isPinch = true; return; }
+      const dx = e.touches[0].clientX - touchStartX;
+      const dy = e.touches[0].clientY - touchStartY;
+      if (!isSwiping && Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 10) isSwiping = true;
+    }, { passive: true });
+    lb.addEventListener('touchend', e => {
+      if (isPinch) { isPinch = false; return; }
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (isSwiping && Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 40) {
+        lightboxNav(dx < 0 ? 1 : -1);
+        document.getElementById('swipe-hint').classList.remove('visible');
+      }
+      isSwiping = false;
+    }, { passive: true });
+
+    // Scroll-in animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    // Smart download — Web Share API on iOS, direct download on desktop
+    (function() {
+      const testFile = new File([''], 'test.jpg', { type: 'image/jpeg' });
+      const canShare = navigator.share && navigator.canShare && navigator.canShare({ files: [testFile] });
+      if (!canShare) return;
+
+      document.querySelectorAll('.dl-btn-sm').forEach(btn => {
+        const href = btn.getAttribute('href');
+        const id = href && href.split('/fl_attachment/')[1];
+        if (!id) return;
+
+        btn.removeAttribute('href');
+        btn.removeAttribute('target');
+        btn.style.cursor = 'pointer';
+        btn.addEventListener('click', async function(e) {
+          e.stopPropagation();
+          const original = btn.innerHTML;
+          btn.textContent = 'Loading...';
+          try {
+            const resp = await fetch(`https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/${id}`);
+            const blob = await resp.blob();
+            const file = new File([blob], id + '.jpg', { type: blob.type });
+            await navigator.share({ files: [file] });
+          } catch(e) { /* cancelled */ }
+          btn.innerHTML = original;
+        });
+      });
+
+      // Download All — each part shares just its own photo subset on iOS
+      document.querySelectorAll('#download-all .btn-download, .btn-mg-dl').forEach(function(dlAllBtn) {
+        const partIds = (dlAllBtn.dataset.ids || '').split(',').filter(Boolean);
+        dlAllBtn.dataset.zipHref = dlAllBtn.getAttribute('href');
+        dlAllBtn.dataset.zipHref = dlAllBtn.getAttribute('href');
+        dlAllBtn.removeAttribute('href');
+        dlAllBtn.removeAttribute('target');
+        dlAllBtn.style.cursor = 'pointer';
+        dlAllBtn.addEventListener('click', async function(e) {
+          e.preventDefault();
+          const original = dlAllBtn.innerHTML;
+          dlAllBtn.textContent = 'Loading...';
+          try {
+            let done = 0;
+            const files = await Promise.all(partIds.map(async (id) => {
+              const resp = await fetch(`https://res.cloudinary.com/diitxd6ou/image/upload/fl_attachment/${id}`);
+              const blob = await resp.blob();
+              dlAllBtn.textContent = `Loading... (${++done}/${partIds.length})`;
+              return new File([blob], id + '.jpg', { type: blob.type });
+            }));
+            await navigator.share({ files });
+          } catch(e) {
+            if (e.name !== 'AbortError') window.location.href = dlAllBtn.dataset.zipHref;
+          }
+          dlAllBtn.innerHTML = original;
+        });
+      });
+    })();
+
+    // Carousel swipe hint — fade on first scroll
+    const carouselWrap = document.querySelector('.portrait-carousel-wrap');
+    const carouselHint = document.getElementById('carousel-swipe-hint');
+    if (carouselWrap && carouselHint) {
+      carouselWrap.addEventListener('scroll', function() {
+        carouselHint.style.opacity = '0';
+      }, { passive: true, once: true });
+    }
+
+    document.querySelectorAll('.hero-photo-wrap, .portrait-item, .scroll-card').forEach((el, i) => {
+      el.style.transitionDelay = (i * 0.08) + 's';
+      observer.observe(el);
+    });
+
+  
+    // Mini galleries: load a group's thumbnails when it nears the viewport (and all of
+    // them on expand) — swipe-carousel items are clipped by their scroller, so the
+    // page-level lazy observer can't see them
+    function mgLoad(mg, all) {
+      mg.querySelectorAll('img[data-mg-src]').forEach(img => {
+        if (all || img.closest('.mg-item').offsetParent !== null) {
+          img.src = img.dataset.mgSrc; img.removeAttribute('data-mg-src');
+        }
+      });
+    }
+    const mgObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) { mgLoad(entry.target, window.innerWidth <= 600); }
+      });
+    }, { rootMargin: '800px 0px' });
+    document.querySelectorAll('.mg').forEach(mg => mgObserver.observe(mg));
+    function mgToggle(e, el) {
+      e.stopPropagation();
+      const mg = el.closest('.mg');
+      const open = mg.classList.toggle('open');
+      const t = mg.querySelector('.mg-toggle');
+      if (t) t.textContent = open ? 'Show less' : 'View all ' + t.dataset.n;
+      if (open) mgLoad(mg, true);
+      else mg.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  
+    // Lazy-load images ahead of viewport so they're ready before you scroll to them
+    const lazyImgs = document.querySelectorAll('img[data-src]');
+    const lazyObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const img = entry.target;
+          img.src = img.dataset.src;
+          img.removeAttribute('data-src');
+          lazyObserver.unobserve(img);
+        }
+      });
+    }, { rootMargin: '800px 0px' });
+    lazyImgs.forEach(img => lazyObserver.observe(img));
+  </script>
+
+</body>
+</html>
