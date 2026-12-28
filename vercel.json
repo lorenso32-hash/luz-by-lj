@@ -19,5 +19,17 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/tara-derrick",
+      "destination": "https://www.losamoresevents.com/tara-derrick",
+      "permanent": false
+    },
+    {
+      "source": "/tara-derrick.html",
+      "destination": "https://www.losamoresevents.com/tara-derrick",
+      "permanent": false
+    }
   ]
 }
